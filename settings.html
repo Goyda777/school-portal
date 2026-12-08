@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки — Школьный портал</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <div class="app">
+        <header class="header" id="header">
+            <div class="header-wrapper">
+                <div class="header-left">
+                    <a href="index.html" class="logo" aria-label="Школьный портал — главная">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+                                <path d="M8 16L14 22L24 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs>
+                                    <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#0F3159"/>
+                                        <stop offset="50%" stop-color="#1E4D8C"/>
+                                        <stop offset="100%" stop-color="#0073AE"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <span class="logo-text">Школьный портал</span>
+                    </a>
+                </div>
+
+                <div class="header-center">
+                    <div class="search-box">
+                        <input type="search" class="search-input" placeholder="Поиск по порталу..." aria-label="Поиск">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button class="btn-icon" id="notificationsBtn" aria-label="Уведомления">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="badge" id="notificationsBadge">3</span>
+                    </button>
+
+                    <div class="user-menu">
+                        <button class="user-avatar" id="userMenuBtn" aria-label="Меню пользователя" aria-expanded="false" aria-haspopup="true">
+                            <span class="avatar-text">И.И.</span>
+                        </button>
+                        <div class="user-dropdown" id="userDropdown" role="menu">
+                            <div class="user-info">
+                                <span class="user-name">Иванов Иван Иванович</span>
+                                <span class="user-role">Ученик 10-А класса</span>
+                                <span class="user-school">ГБОУ Школа №1234, г. Москва</span>
+                            </div>
+                            <a href="profile.html" class="dropdown-item" role="menuitem">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                Профиль
+                            </a>
+                            <a href="settings.html" class="dropdown-item active" role="menuitem" aria-current="page">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                                </svg>
+                                Настройки
+                            </a>
+                            <hr class="dropdown-divider">
+                            <button class="dropdown-item logout" id="logoutBtn" role="menuitem">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                Выйти
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="main-nav" role="navigation" aria-label="Основная навигация">
+            <div class="nav-container">
+                <div class="nav-tabs" role="tablist">
+                    <a href="index.html" class="nav-tab" role="tab" aria-selected="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        Успеваемость
+                    </a>
+                    <a href="index.html#schedule" class="nav-tab" role="tab" aria-selected="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        Расписание
+                    </a>
+                    <a href="index.html#homework" class="nav-tab" role="tab" aria-selected="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                        Домашнее задание
+                    </a>
+                    <a href="index.html#notifications" class="nav-tab" role="tab" aria-selected="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        Уведомления
+                    </a>
+                    <a href="index.html#messages" class="nav-tab" role="tab" aria-selected="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        Сообщения
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content" role="main">
+            <div class="page-header">
+                <h1 class="page-title">Настройки</h1>
+            </div>
+
+            <div class="settings-container">
+                <div class="settings-tabs" role="tablist">
+                    <button class="settings-tab active" role="tab" data-settings-tab="general" aria-selected="true">Общие</button>
+                    <button class="settings-tab" role="tab" data-settings-tab="appearance" aria-selected="false">Внешний вид</button>
+                    <button class="settings-tab" role="tab" data-settings-tab="notifications" aria-selected="false">Уведомления</button>
+                    <button class="settings-tab" role="tab" data-settings-tab="grades" aria-selected="false">Режим оценок</button>
+                    <button class="settings-tab" role="tab" data-settings-tab="data" aria-selected="false">Данные</button>
+                </div>
+
+                <div class="settings-panels">
+                    <div class="settings-panel active" id="generalPanel" role="tabpanel">
+                        <div class="settings-section">
+                            <h2 class="settings-section-title">Профиль</h2>
+                            <div class="settings-field">
+                                <label class="settings-label" for="userName">Имя пользователя</label>
+                                <input type="text" class="settings-input" id="userName" value="Иванов Иван Иванович" readonly>
+                                <span class="settings-hint">Имя загружается из профиля МосОбрНавигатора</span>
+                            </div>
+                            <div class="settings-field">
+                                <label class="settings-label" for="userRole">Роль</label>
+                                <select class="settings-select" id="userRole" disabled>
+                                    <option value="student" selected>Ученик</option>
+                                    <option value="parent">Родитель</option>
+                                    <option value="teacher">Учитель</option>
+                                </select>
+                                <span class="settings-hint">Роль определяется системой автоматически</span>
+                            </div>
+                            <div class="settings-field">
+                                <label class="settings-label" for="userClass">Класс</label>
+                                <input type="text" class="settings-input" id="userClass" value="10-А" readonly>
+                            </div>
+                            <div class="settings-field">
+                                <label class="settings-label" for="userSchool">Школа</label>
+                                <input type="text" class="settings-input" id="userSchool" value="ГБОУ Школа №1234, г. Москва" readonly>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h2 class="settings-section-title">Образовательная организация</h2>
+                            <div class="settings-field">
+                                <label class="settings-label" for="eduOrg">Выбор организации</label>
+                                <select class="settings-select" id="eduOrg">
+                                    <option value="mosreg" selected>Системы «Школьный портал» (Подмосковье)</option>
+                                    <option value="mos">Московский электронный журнал (MESH)</option>
+                                    <option value="spb">Санкт-Петербург «Сеть Город. Образование»</option>
+                                    <option value="custom">Другая...</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-panel" id="appearancePanel" role="tabpanel">
+                        <div class="settings-section">
+                            <h2 class="settings-section-title">Тема</h2>
+                            <div class="theme-options" role="radiogroup" aria-label="Выбор темы">
+                                <label class="theme-option">
+                                    <input type="radio" name="theme" value="light" checked>
+                                    <div class="theme-card light">
+                                        <div class="theme-preview light"></div>
+                                        <span class="theme-name">Светлая</span>
+                                    </div>
+                                </label>
+                                <label class="theme-option">
+                                    <input type="radio" name="theme" value="dark">
+                                    <div class="theme-card dark">
+                                        <div class="theme-preview dark"></div>
+                                        <span class="theme-name">Тёмная</span>
+                                    </div>
+                                </label>
+                                <label class="theme-option">
+                                    <input type="radio" name="theme" value="auto">
+                                    <div class="theme-card auto">
+                                        <div class="theme-preview auto"></div>
+                                        <span class="theme-name">По системе</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h2 class="settings-section-title">Акцентный цвет</h2>
+                            <div class="accent-options" role="radiogroup" aria-label="Выбор акцентного цвета">
+                                <label class="accent-option">
+                                    <input type="radio" name="accent" value="default" checked>
+                                    <div class="accent-card" style="--accent: var(--primary)"></div>
+                                    <span class="accent-name">Синий (МосОбр)</span>
+                                </label>
+                                <label class="accent-option">
+                                    <input type="radio" name="accent" value="green">
+                                    <div class="accent-card" style="--accent: var(--accent-green)"></div>
+                                    <span class="accent-name">Зелёный</span>
+                                </label>
+                                <label class="accent-option">
+                                    <input type="radio" name="accent" value="purple">
+                                    <div class="accent-card" style="--accent: var(--accent-purple)"></div>
+                                    <span class="accent-name">Фиолетовый</span>
+                                </label>
+                                <label class="accent-option">
+                                    <input type="radio" name="accent" value="orange">
+                                    <div class="accent-card" style="--accent: var(--accent-orange)"></div>
+                                    <span class="accent-name">Оранжевый</span>
+                                </label>
+                                <label class="accent-option">
+                                    <input type="radio" name="accent" value="pink">
+                                    <div class="accent-card" style="--accent: var(--accent-pink)"></div>
+                                    <span class="accent-name">Розовый</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h2 class="settings-section-title">Анимации</h2>
+                            <div class="settings-field toggle-field">
+                                <div class="toggle-info">
+                                    <label class="settings-label" for="animationsEnabled">Включить анимации</label>
+                                    <span class="settings-hint">Плавные переходы, появление карточек, микро-анимации</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="animationsEnabled" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-field toggle-field">
+                                <div class="toggle-info">
+                                    <label class="settings-label" for="reducedMotion">Уважать настройку «Уменьшить движение»</label>
+                                    <span class="settings-hint">Автоматически отключает анимации при включении в системе</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="reducedMotion" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h2 class="settings-section-title">Масштаб интерфейса</h2>
+                            <div class="settings-field">
+                                <label class="settings-label" for="uiScale">Размер элементов: <span id="uiScaleValue">100%</span></label>
+                                <input type="range" class="settings-range" id="uiScale" min="80" max="130" value="100" step="5">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-panel" id="notificationsPanel" role="tabpanel">
+                        <div class="settings-section">
+                            <h2 class="settings-section-title">Push-уведомления</h2>
+                            <div class="settings-field toggle-field">
+                                <div class="toggle-info">
+                                    <label class="settings-label" for="pushEnabled">Включить push-уведомления</label>
+                                    <span class="settings-hint">Получать уведомления даже когда портал закрыт</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="pushEnabled">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h2 class="settings-section-title">Типы уведомлений</h2>
+                            <div class="notification-types">
+                                <label class="notification-type">
+                                    <input type="checkbox" checked>
+                                    <div class="notification-type-info">
+                                        <div class="notification-type-icon grade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+                                        <div>
+                                            <span class="notification-type-name">Новые оценки</span>
+                                            <span class="notification-type-desc">Когда учитель ставит оценку</span>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="notification-type">
+                                    <input type="checkbox" checked>
+                                    <div class="notification-type-info">
+                                        <div class="notification-type-icon homework"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+                                        <div>
+                                            <span class="notification-type-name">Домашнее задание</span>
+                                            <span class="notification-type-desc">Новые задания и дедлайны</span>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="notification-type">
+                                    <input type="checkbox" checked>
+                                    <div class="notification-type-info">
+                                        <div class="notification-type-icon schedule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                                        <div>
+                                            <span class="notification-type-name">Изменения в расписании</span>
+                                            <span class="notification-type-desc">Перенос или отмена уроков</span>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="notification-type">
+                                    <input type="checkbox" checked>
+                                    <div class="notification-type-info">
+                                        <div class="notification-type-icon message"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                                        <div>
+                                            <span class="notification-type-name">Сообщения</span>
+                                            <span class="notification-type-desc">Новые сообщения от учителей и классного чата</span>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="notification-type">
+                                    <input type="checkbox">
+                                    <div class="notification-type-info">
+                                        <div class="notification-type-icon system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+                                        <div>
+                                            <span class="notification-type-name">Системные</span>
+                                            <span class="notification-type-desc">Окончание четверти, техработы, объявления</span>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h2 class="settings-section-title">Время тишины</h2>
+                            <div class="settings-field">
+                                <label class="settings-label" for="quietStart">Начало</label>
+                                <input type="time" class="settings-input" id="quietStart" value="22:00">
+                            </div>
+                            <div class="settings-field">
+                                <label class="settings-label" for="quietEnd">Конец</label>
+                                <input type="time" class="settings-input" id="quietEnd" value="07:00">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-panel" id="gradesPanel" role="tabpanel">
+                        <div class="settings-section">
+                            <h2 class="settings-section-title">Режим просмотра оценок</h2>
+                            <div class="mode-options" role="radiogroup" aria-label="Выбор режима оценок">
+                                <label class="mode-option">
+                                    <input type="radio" name="gradeMode" value="student" checked>
+                                    <div class="mode-card">
+                                        <div class="mode-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                        </div>
+                                        <div class="mode-info">
+                                            <span class="mode-name">Ученик / Родитель</span>
+                                            <span class="mode-desc">Только просмотр оценок, средний балл, статистика</span>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="mode-option">
+                                    <input type="radio" name="gradeMode" value="teacher">
+                                    <div class="mode-card">
+                                        <div class="mode-icon">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                        </div>
+                                        <div class="mode-info">
+                                            <span class="mode-name">Учитель (редактирование)</span>
+                                            <span class="mode-desc">Ставить оценки, добавлять задания, менять вес, комментарии</span>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-section" id="teacherSettings" style="display: none;">
+                            <h2 class="settings-section-title">Настройки учителя</h2>
+                            <div class="settings-field toggle-field">
+                                <div class="toggle-info">
+                                    <label class="settings-label" for="showAllStudents">Показывать всех учеников класса</label>
+                                    <span class="settings-hint">В журнале видны оценки всего класса</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="showAllStudents">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-field toggle-field">
+                                <div class="toggle-info">
+                                    <label class="settings-label" for="allowEditGrades">Разрешить редактирование чужих оценок</label>
+                                    <span class="settings-hint">Можно менять оценки, поставленные другими учителями</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="allowEditGrades">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-field toggle-field">
+                                <div class="toggle-info">
+                                    <label class="settings-label" for="quickGradeMode">Быстрый режим выставления</label>
+                                    <span class="settings-hint">Один клик — оценка 5, два клика — 4, правый клик — меню</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="quickGradeMode" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h2 class="settings-section-title">Отображение оценок</h2>
+                            <div class="settings-field toggle-field">
+                                <div class="toggle-info">
+                                    <label class="settings-label" for="showWeight">Показывать вес оценки</label>
+                                    <span class="settings-hint">Коэффициент влияния на средний балл</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="showWeight" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-field toggle-field">
+                                <div class="toggle-info">
+                                    <label class="settings-label" for="showComments">Показывать комментарии учителей</label>
+                                    <span class="settings-hint">Текстовые пояснения к оценкам</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="showComments" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="settings-field toggle-field">
+                                <div class="toggle-info">
+                                    <label class="settings-label" for="colorizeGrades">Раскрашивать оценки по цветам</label>
+                                    <span class="settings-hint">5 — зелёный, 4 — синий, 3 — оранжевый, 2 — красный</span>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="colorizeGrades" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-panel" id="dataPanel" role="tabpanel">
+                        <div class="settings-section">
+                            <h2 class="settings-section-title">Локальные данные</h2>
+                            <div class="data-stats">
+                                <div class="data-stat">
+                                    <span class="data-stat-value" id="statGrades">0</span>
+                                    <span class="data-stat-label">Оценок сохранено</span>
+                                </div>
+                                <div class="data-stat">
+                                    <span class="data-stat-value" id="statSubjects">0</span>
+                                    <span class="data-stat-label">Предметов</span>
+                                </div>
+                                <div class="data-stat">
+                                    <span class="data-stat-value" id="statSize">0 KB</span>
+                                    <span class="data-stat-label">Место в localStorage</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h2 class="settings-section-title">Управление данными</h2>
+                            <div class="settings-actions">
+                                <button class="btn btn-secondary" id="exportDataBtn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                    Экспорт данных (JSON)
+                                </button>
+                                <button class="btn btn-secondary" id="importDataBtn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                                    Импорт данных
+                                </button>
+                                <input type="file" id="importFile" accept=".json" style="display: none;">
+                            </div>
+                        </div>
+
+                        <div class="settings-section danger-zone">
+                            <h2 class="settings-section-title">Опасная зона</h2>
+                            <div class="settings-field">
+                                <span class="settings-hint">Это действие необратимо удалит все ваши локальные оценки, настройки и историю сообщений</span>
+                            </div>
+                            <button class="btn btn-danger" id="clearDataBtn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                Очистить все локальные данные
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="settings.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

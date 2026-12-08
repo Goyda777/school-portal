@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль — Школьный портал</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <div class="app">
+        <header class="header" id="header">
+            <div class="header-wrapper">
+                <div class="header-left">
+                    <a href="index.html" class="logo" aria-label="Школьный портал — главная">
+                        <div class="logo-icon">
+                            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+                                <path d="M8 16L14 22L24 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <defs>
+                                    <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#0F3159"/>
+                                        <stop offset="50%" stop-color="#1E4D8C"/>
+                                        <stop offset="100%" stop-color="#0073AE"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <span class="logo-text">Школьный портал</span>
+                    </a>
+                </div>
+
+                <div class="header-center">
+                    <div class="search-box">
+                        <input type="search" class="search-input" placeholder="Поиск по порталу..." aria-label="Поиск">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <button class="btn-icon" id="notificationsBtn" aria-label="Уведомления">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="badge" id="notificationsBadge">3</span>
+                    </button>
+
+                    <div class="user-menu">
+                        <button class="user-avatar" id="userMenuBtn" aria-label="Меню пользователя" aria-expanded="false" aria-haspopup="true">
+                            <span class="avatar-text">И.И.</span>
+                        </button>
+                        <div class="user-dropdown" id="userDropdown" role="menu">
+                            <div class="user-info">
+                                <span class="user-name" id="dropdownUserName">Иванов Иван Иванович</span>
+                                <span class="user-role" id="dropdownUserRole">Студент</span>
+                                <span class="user-school" id="dropdownUserSchool">МГУ имени М.В. Ломоносова, г. Москва</span>
+                            </div>
+                            <button class="dropdown-item" id="quickEditBtn" role="menuitem" type="button">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                                Изменить имя и роль
+                            </button>
+                            <div class="quick-edit-panel" id="quickEditPanel" hidden>
+                                <div class="form-group">
+                                    <label for="quickEditName">Имя пользователя</label>
+                                    <input type="text" id="quickEditName" class="input-field">
+                                </div>
+                                <div class="form-group">
+                                    <label for="quickEditRole">Роль</label>
+                                    <select id="quickEditRole" class="input-field select-field">
+                                        <option value="Студент">Студент</option>
+                                        <option value="Директор школы">Директор школы</option>
+                                        <option value="Аспирант">Аспирант</option>
+                                        <option value="Преподаватель">Преподаватель</option>
+                                        <option value="Старший преподаватель">Старший преподаватель</option>
+                                        <option value="Доцент">Доцент</option>
+                                        <option value="Профессор">Профессор</option>
+                                        <option value="Заведующий кафедрой">Заведующий кафедрой</option>
+                                        <option value="Декан">Декан</option>
+                                        <option value="Заместитель ректора">Заместитель ректора</option>
+                                        <option value="Ректор">Ректор</option>
+                                        <option value="Администратор">Администратор</option>
+                                    </select>
+                                </div>
+                                <div class="quick-edit-actions">
+                                    <button type="button" class="btn btn-primary btn-sm" id="quickEditSave">Сохранить</button>
+                                    <button type="button" class="btn btn-secondary btn-sm" id="quickEditCancel">Отмена</button>
+                                </div>
+                            </div>
+                            <a href="profile.html" class="dropdown-item active" role="menuitem" aria-current="page">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                Профиль
+                            </a>
+                            <a href="settings.html" class="dropdown-item" role="menuitem">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                                </svg>
+                                Настройки
+                            </a>
+                            <hr class="dropdown-divider">
+                            <button class="dropdown-item logout" id="logoutBtn" role="menuitem">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                Выйти
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <nav class="main-nav" role="navigation" aria-label="Основная навигация">
+            <div class="nav-container">
+                <div class="nav-tabs" role="tablist">
+                    <a href="index.html" class="nav-tab" role="tab" aria-selected="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        Успеваемость
+                    </a>
+                    <a href="index.html#schedule" class="nav-tab" role="tab" aria-selected="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        Расписание
+                    </a>
+                    <a href="index.html#homework" class="nav-tab" role="tab" aria-selected="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                        Домашнее задание
+                    </a>
+                    <a href="index.html#notifications" class="nav-tab" role="tab" aria-selected="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        Уведомления
+                    </a>
+                    <a href="index.html#messages" class="nav-tab" role="tab" aria-selected="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        Сообщения
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <main class="main-content" role="main">
+            <div class="page-header">
+                <h1 class="page-title">Профиль</h1>
+            </div>
+
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="profile-avatar-large">
+                        <span class="avatar-text">И.И.</span>
+                    </div>
+                    <div class="profile-info">
+                        <h2 class="profile-name">Иванов Иван Иванович</h2>
+                        <p class="profile-role">Ученик 10-А класса</p>
+                        <p class="profile-school">ГБОУ Школа №1234, г. Москва</p>
+                        <div class="profile-badges">
+                            <span class="badge badge-primary">МосОбрНавигатор</span>
+                            <span class="badge badge-secondary">Подключён к ЭЖ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-grid">
+                    <section class="profile-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Основная информация</h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <span class="info-label">ФИО</span>
+                                <span class="info-value">Иванов Иван Иванович</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Дата рождения</span>
+                                <span class="info-value">15.05.2010</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Пол</span>
+                                <span class="info-value">Мужской</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">СНИЛС</span>
+                                <span class="info-value">123-456-789 00</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="profile-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Учебная информация</h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <span class="info-label">Школа</span>
+                                <span class="info-value">ГБОУ Школа №1234</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Класс</span>
+                                <span class="info-value">10-А</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Классный руководитель</span>
+                                <span class="info-value">Иванова Мария Петровна</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Год поступления</span>
+                                <span class="info-value">2017</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Форма обучения</span>
+                                <span class="info-value">Очная</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Язык обучения</span>
+                                <span class="info-value">Русский</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="profile-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Контакты</h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <span class="info-label">Email (ученик)</span>
+                                <span class="info-value">ivanov.i@school1234.mosreg.ru</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Телефон (ученик)</span>
+                                <span class="info-value">+7 (999) 123-45-67</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Email (родитель 1)</span>
+                                <span class="info-value">ivanov.parent@mail.ru</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Телефон (родитель 1)</span>
+                                <span class="info-value">+7 (999) 765-43-21</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="profile-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Доступ и безопасность</h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-row">
+                                <span class="info-label">Последний вход</span>
+                                <span class="info-value">06.12.2026, 14:32</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">IP-адрес</span>
+                                <span class="info-value">192.168.1.45</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Устройство</span>
+                                <span class="info-value">Android / Chrome Mobile</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Двухфакторная аутентификация</span>
+                                <span class="info-value badge badge-success">Включена</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Привязан к Госуслугам</span>
+                                <span class="info-value badge badge-success">Да</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="profile-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Родители / Законные представители</h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <div class="parent-card">
+                                <div class="parent-avatar">
+                                    <span>И.И.</span>
+                                </div>
+                                <div class="parent-info">
+                                    <span class="parent-name">Иванов Иван Петрович</span>
+                                    <span class="parent-role">Отец</span>
+                                </div>
+                                <div class="parent-status">
+                                    <span class="status-dot online"></span>
+                                    <span>В сети</span>
+                                </div>
+                            </div>
+                            <div class="parent-card">
+                                <div class="parent-avatar">
+                                    <span>М.И.</span>
+                                </div>
+                                <div class="parent-info">
+                                    <span class="parent-name">Иванова Мария Ивановна</span>
+                                    <span class="parent-role">Мать</span>
+                                </div>
+                                <div class="parent-status">
+                                    <span class="status-dot"></span>
+                                    <span>Не в сети</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="profile-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Достижения и порфолио</h3>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            </svg>
+                        </div>
+                        <div class="card-body">
+                            <div class="achievements-grid">
+                                <div class="achievement-item">
+                                    <div class="achievement-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                                    </div>
+                                    <span class="achievement-name">Диплом олимпиады</span>
+                                    <span class="achievement-desc">Математика, районный этап</span>
+                                </div>
+                                <div class="achievement-item">
+                                    <div class="achievement-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                                    </div>
+                                    <span class="achievement-name">Активный участник</span>
+                                    <span class="achievement-desc">Школьная конференция</span>
+                                </div>
+                                <div class="achievement-item">
+                                    <div class="achievement-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                    </div>
+                                    <span class="achievement-name">Волонтёр года</span>
+                                    <span class="achievement-desc">Областной этап</span>
+                                </div>
+                                <div class="achievement-item">
+                                    <div class="achievement-icon">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                    </div>
+                                    <span class="achievement-name">Отличник четверти</span>
+                                    <span class="achievement-desc">2 четверть 2026/2027</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Profile Edit Form -->
+                    <div class="profile-edit" id="profileEditSection" style="display: none; margin-top: 24px;">
+                        <div class="profile-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Редактировать информацию</h3>
+                                <button class="modal-close" id="profileEditClose" aria-label="Закрыть редактирование">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <line x1="18" y1="6" x2="6" y2="18"/>
+                                        <line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <form id="profileEditForm">
+                                    <div class="form-section">
+                                        <h4>Основная информация</h4>
+                                        <div class="form-grid">
+                                            <div class="form-group">
+                                                <label for="profileName">ФИО</label>
+                                                <input type="text" id="profileName" class="input-field" value="" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profileRole">Роль</label>
+                                                <select id="profileRole" class="input-field select-field" required>
+                                                    <option value="Студент">Студент</option>
+                                                    <option value="Директор школы">Директор школы</option>
+                                                    <option value="Аспирант">Аспирант</option>
+                                                    <option value="Преподаватель">Преподаватель</option>
+                                                    <option value="Старший преподаватель">Старший преподаватель</option>
+                                                    <option value="Доцент">Доцент</option>
+                                                    <option value="Профессор">Профессор</option>
+                                                    <option value="Заведующий кафедрой">Заведующий кафедрой</option>
+                                                    <option value="Декан">Декан</option>
+                                                    <option value="Заместитель ректора">Заместитель ректора</option>
+                                                    <option value="Ректор">Ректор</option>
+                                                    <option value="Администратор">Администратор</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profileBirthDate">Дата рождения</label>
+                                                <input type="date" id="profileBirthDate" class="input-field">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profileGender">Пол</label>
+                                                <select id="profileGender" class="input-field select-field">
+                                                    <option value="Мужской">Мужской</option>
+                                                    <option value="Женский">Женский</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profileSNILS">СНИЛС</label>
+                                                <input type="text" id="profileSNILS" class="input-field" placeholder="123-456-789 00">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-section">
+                                        <h4>Учебная информация</h4>
+                                        <div class="form-grid">
+                                            <div class="form-group">
+                                                <label for="profileSchool">Учебное заведение</label>
+                                                <input type="text" id="profileSchool" class="input-field" value="" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profileClass">Класс</label>
+                                                <input type="text" id="profileClass" class="input-field" value="" required>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profileClassTeacher">Классный руководитель</label>
+                                                <input type="text" id="profileClassTeacher" class="input-field" value="">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profileEnrollmentYear">Год поступления</label>
+                                                <input type="number" id="profileEnrollmentYear" class="input-field" min="2000" max="2030" step="1">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profileEducationForm">Форма обучения</label>
+                                                <select id="profileEducationForm" class="input-field select-field">
+                                                    <option value="Очная">Очная</option>
+                                                    <option value="Заочная">Заочная</option>
+                                                    <option value="Очно-заочная">Очно-заочная</option>
+                                                    <option value="Семейное обучение">Семейное обучение</option>
+                                                    <option value="Самообразование">Самообразование</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profileLanguage">Язык обучения</label>
+                                                <select id="profileLanguage" class="input-field select-field">
+                                                    <option value="Русский">Русский</option>
+                                                    <option value="Английский">Английский</option>
+                                                    <option value="Другой">Другой</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-section">
+                                        <h4>Контакты</h4>
+                                        <div class="form-grid">
+                                            <div class="form-group">
+                                                <label for="profileEmail">Email (ученик)</label>
+                                                <input type="email" id="profileEmail" class="input-field" value="">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profilePhone">Телефон (ученик)</label>
+                                                <input type="tel" id="profilePhone" class="input-field" value="">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profileParentEmail">Email (родитель 1)</label>
+                                                <input type="email" id="profileParentEmail" class="input-field" value="">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profileParentPhone">Телефон (родитель 1)</label>
+                                                <input type="tel" id="profileParentPhone" class="input-field" value="">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-section">
+                                        <h4>Родители / Законные представители</h4>
+                                        <div class="form-grid">
+                                            <div class="form-group">
+                                                <label for="profileParent1Name">ФИО (родитель 1)</label>
+                                                <input type="text" id="profileParent1Name" class="input-field" value="">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profileParent1Role">Роль (родитель 1)</label>
+                                                <select id="profileParent1Role" class="input-field select-field">
+                                                    <option value="Отец">Отец</option>
+                                                    <option value="Мать">Мать</option>
+                                                    <option value="Опекун">Опекун</option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profileParent2Name">ФИО (родитель 2)</label>
+                                                <input type="text" id="profileParent2Name" class="input-field" value="">
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="profileParent2Role">Роль (родитель 2)</label>
+                                                <select id="profileParent2Role" class="input-field select-field">
+                                                    <option value="Отец">Отец</option>
+                                                    <option value="Мать">Мать</option>
+                                                    <option value="Опекун">Опекун</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary" id="profileEditCancel">Отмена</button>
+                                        <button type="submit" class="btn btn-primary" id="profileEditSave">Сохранить</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <a href="settings.html" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                        Настройки
+                    </a>
+                    <button class="btn btn-secondary" id="editProfileBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                        </svg>
+                        Редактировать профиль
+                    </button>
+                </div>
+
+                <section class="profile-card users-card" id="usersCard" style="margin-top: 24px;">
+                    <div class="card-header">
+                        <h3 class="card-title">Пользователи портала</h3>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="card-body">
+                        <div class="users-list" id="usersList"></div>
+                        <div class="form-grid users-form-grid">
+                            <div class="form-group">
+                                <label for="newUserName">ФИО нового пользователя</label>
+                                <input type="text" id="newUserName" class="input-field" placeholder="Петров Пётр Петрович">
+                            </div>
+                            <div class="form-group">
+                                <label for="newUserRole">Роль</label>
+                                <select id="newUserRole" class="input-field select-field">
+                                    <option value="Студент">Студент</option>
+                                    <option value="Аспирант">Аспирант</option>
+                                    <option value="Преподаватель">Преподаватель</option>
+                                    <option value="Старший преподаватель">Старший преподаватель</option>
+                                    <option value="Доцент">Доцент</option>
+                                    <option value="Профессор">Профессор</option>
+                                    <option value="Заведующий кафедрой">Заведующий кафедрой</option>
+                                    <option value="Декан">Декан</option>
+                                    <option value="Заместитель ректора">Заместитель ректора</option>
+                                    <option value="Ректор">Ректор</option>
+                                    <option value="Администратор">Администратор</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>&nbsp;</label>
+                                <button type="button" class="btn btn-primary" id="addUserBtn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <line x1="12" y1="5" x2="12" y2="19"/>
+                                        <line x1="5" y1="12" x2="19" y2="12"/>
+                                    </svg>
+                                    Добавить пользователя
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="settings.js"></script>
+    <script src="app.js"></script>
+    <script src="profile.js"></script>
+</body>
+</html>

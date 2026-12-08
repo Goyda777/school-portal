@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=0">
+    <meta name="google" value="notranslate">
+    <title>Успеваемость - системы «Школьный портал»</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- HEADER -->
+        <header class="header" id="header">
+            <div class="header-wrapper">
+                <div class="header-left">
+                    <a href="index.html" class="logo" aria-label="На главную страницу системы «Школьный портал»">
+                        <div class="logo-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="32" height="32" rx="4" fill="#0073AE"/>
+                                <path d="M9 10.5L16 7L23 10.5V21.5L16 25L9 21.5V10.5Z" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+                                <path d="M16 7V25" stroke="white" stroke-width="1.8"/>
+                                <path d="M9 10.5L16 14L23 10.5" stroke="#BED639" stroke-width="1.8" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="logo-text">Школьный портал</span>
+                    </a>
+                </div>
+                <div class="header-center">
+                    <div class="search-box">
+                        <input type="search" class="search-input" placeholder="Поиск..." aria-label="Поиск">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"/>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="btn-icon notification-bell" id="notificationsBtn" aria-label="Уведомления" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="badge" id="notificationsBadge" aria-label="Непрочитанные уведомления"></span>
+                    </button>
+                    <a href="#" class="header-links__link">Помощь</a>
+                    <div class="user-menu">
+                        <button class="user-avatar" id="userMenuBtn" aria-label="Меню пользователя" aria-expanded="false" aria-haspopup="true">
+                            <span class="avatar-text">И.И.</span>
+                        </button>
+                        <div class="user-dropdown" id="userDropdown" role="menu">
+                            <div class="user-info">
+                                <span class="user-name" id="dropdownUserName">Иванов Иван Иванович</span>
+                                <span class="user-role">Студент</span>
+                                <span class="user-school">МГУ имени М.В. Ломоносова</span>
+                            </div>
+                            <a href="profile.html" class="dropdown-item" role="menuitem">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                Мой профиль
+                            </a>
+                            <a href="settings.html" class="dropdown-item" role="menuitem">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                                </svg>
+                                Настройки
+                            </a>
+                            <hr class="dropdown-divider">
+                            <button class="dropdown-item logout" id="logoutBtn" role="menuitem">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16 17 21 12 16 7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                Выйти из Школьного портала
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN NAV -->
+        <nav class="main-nav" id="mainNav" role="navigation" aria-label="Основная навигация">
+            <div class="nav-container">
+                <div class="nav-tabs" role="tablist">
+                    <button class="nav-tab active" role="tab" data-tab="grades" aria-selected="true" aria-controls="gradesPanel" id="tab-grades">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                        <span>Успеваемость</span>
+                    </button>
+                    <button class="nav-tab" role="tab" data-tab="schedule" aria-selected="false" aria-controls="schedulePanel" id="tab-schedule">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <span>Расписание</span>
+                    </button>
+                    <button class="nav-tab" role="tab" data-tab="homework" aria-selected="false" aria-controls="homeworkPanel" id="tab-homework">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                        <span>Домашнее задание</span>
+                    </button>
+                    <button class="nav-tab" role="tab" data-tab="notifications" aria-selected="false" aria-controls="notificationsPanel" id="tab-notifications">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span>Уведомления</span>
+                        <span class="tab-badge" id="navNotifBadge" aria-label="Непрочитанные уведомления"></span>
+                    </button>
+                    <button class="nav-tab" role="tab" data-tab="messages" aria-selected="false" aria-controls="messagesPanel" id="tab-messages">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        <span>Чаты</span>
+                        <span class="tab-badge" id="navMsgBadge" aria-label="Непрочитанные сообщения"></span>
+                    </button>
+                </div>
+                <div class="nav-actions">
+                    <div class="journal-zoom" id="journalZoom">
+                        <button class="journal-zoom-btn" id="zoomOut" aria-label="Уменьшить масштаб">
+                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M15.1667 12H6.83333C6.33333 12 6 11.6 6 11C6 10.4 6.33333 10 6.83333 10H15.1667C15.6667 10 16 10.4 16 11C16 11.6 15.6667 12 15.1667 12Z" fill="#C7D0DA"/>
+                                <rect x="0.75" y="0.75" width="20.5" height="20.5" rx="5.25" stroke="#C7D0DA" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                        <span class="journal-zoom-value" id="zoomValue">50%</span>
+                        <button class="journal-zoom-btn" id="zoomIn" aria-label="Увеличить масштаб">
+                            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M11 16C10.4 16 10 15.6667 10 15.1667V6.83333C10 6.33333 10.4 6 11 6C11.6 6 12 6.33333 12 6.83333V15.1667C12 15.6667 11.6 16 11 16Z" fill="#C7D0DA"/>
+                                <path d="M15.1667 12H6.83333C6.33333 12 6 11.6 6 11C6 10.4 6.33333 10 6.83333 10H15.1667C15.6667 10 16 10.4 16 11C16 11.6 15.6667 12 15.1667 12Z" fill="#C7D0DA"/>
+                                <rect x="0.75" y="0.75" width="20.5" height="20.5" rx="5.25" stroke="#C7D0DA" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content" id="mainContent" role="main">
+            <!-- GRADES PANEL -->
+            <div class="tab-panel active" id="gradesPanel" role="tabpanel" aria-labelledby="tab-grades">
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <div class="rating-tabs" role="tablist" aria-label="Период оценок">
+                            <button class="rating-tab active" data-period="current" role="tab" aria-selected="true">Текущая</button>
+                            <button class="rating-tab" data-period="1" role="tab" aria-selected="false">За период</button>
+                            <a href="#" class="rating-tab rating-tab-link" onclick="return false;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                                    <polyline points="17 6 23 6 23 12"/>
+                                </svg>
+                                Рейтинг
+                            </a>
+                        </div>
+                        <div class="rating-score">
+                            <span class="rating-score-label">Рейтинг</span>
+                            <span class="rating-score-value">50 %</span>
+                        </div>
+                    </div>
+
+                    <div class="content-card-body">
+                        <div class="page-controls">
+                            <div class="select-wrapper">
+                                <select class="select" id="periodSelect" aria-label="Выбрать период">
+                                    <option value="current">Текущая четверть</option>
+                                    <option value="1">1 четверть</option>
+                                    <option value="2">2 четверть</option>
+                                    <option value="3">3 четверть</option>
+                                    <option value="4">4 четверть</option>
+                                    <option value="year">За год</option>
+                                </select>
+                            </div>
+                            <div class="select-wrapper">
+                                <select class="select" id="subjectFilter" aria-label="Фильтр по предмету">
+                                    <option value="all">Все предметы</option>
+                                    <option value="math">Математика</option>
+                                    <option value="russian">Русский язык</option>
+                                    <option value="physics">Физика</option>
+                                    <option value="chemistry">Химия</option>
+                                    <option value="english">Английский язык</option>
+                                    <option value="history">История</option>
+                                    <option value="biology">Биология</option>
+                                    <option value="geography">География</option>
+                                    <option value="informatics">Информатика</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="summary-cards" id="summaryCards" role="region" aria-label="Сводная статистика"></div>
+
+                        <div class="subjects-grid" id="subjectsGrid" role="region" aria-label="Оценки по предметам"></div>
+
+                        <div class="empty-state" id="emptyGrades" style="display: none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                            <p>Оценок за выбранный период нет</p>
+                            <span>Выберите другой период или добавьте оценки в настройках</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCHEDULE PANEL -->
+            <div class="tab-panel" id="schedulePanel" role="tabpanel" aria-labelledby="tab-schedule" hidden>
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <h2 class="content-card-title">Расписание занятий</h2>
+                        <div class="week-nav">
+                            <button class="btn-icon" id="weekPrev" aria-label="Предыдущая неделя">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <polyline points="15 18 9 12 15 6"/>
+                                </svg>
+                            </button>
+                            <div class="week-indicator" id="weekIndicator" aria-live="polite"></div>
+                            <button class="btn-icon" id="weekNext" aria-label="Следующая неделя">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <polyline points="9 18 15 12 9 6"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="content-card-body">
+                        <div class="day-selector" id="daySelector">
+                            <button class="day-selector-btn" id="dayPrev" aria-label="Предыдущий день">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <polyline points="15 18 9 12 15 6"/>
+                                </svg>
+                            </button>
+                            <div class="day-cards" id="dayCards" role="tablist" aria-label="Дни недели"></div>
+                            <button class="day-selector-btn" id="dayNext" aria-label="Следующий день">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <polyline points="9 18 15 12 9 6"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="schedule-table-container">
+                            <div class="schedule-table-wrapper">
+                                <table class="schedule-table" role="grid">
+                                    <thead>
+                                        <tr>
+                                            <th class="time-col" scope="col">Время</th>
+                                            <th scope="col">Понедельник</th>
+                                            <th scope="col">Вторник</th>
+                                            <th scope="col">Среда</th>
+                                            <th scope="col">Четверг</th>
+                                            <th scope="col">Пятница</th>
+                                            <th scope="col">Суббота</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="scheduleBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOMEWORK PANEL -->
+            <div class="tab-panel" id="homeworkPanel" role="tabpanel" aria-labelledby="tab-homework" hidden>
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <h2 class="content-card-title">Домашнее задание</h2>
+                        <div class="select-wrapper">
+                            <select class="select" id="hwDateSelect" aria-label="Период домашнего задания">
+                                <option value="week">На неделю</option>
+                                <option value="today">Сегодня</option>
+                                <option value="tomorrow">Завтра</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="content-card-body">
+                        <div class="homework-list" id="homeworkList" role="region" aria-label="Список домашних заданий"></div>
+
+                        <div class="empty-state" id="emptyHomework" style="display: none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M9 11l3 3L22 4"/>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                            </svg>
+                            <p>Нет домашнего задания</p>
+                            <span>На выбранный период заданий нет</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NOTIFICATIONS PANEL -->
+            <div class="tab-panel" id="notificationsPanel" role="tabpanel" aria-labelledby="tab-notifications" hidden>
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <h2 class="content-card-title">Уведомления</h2>
+                        <button class="btn btn-sm btn-secondary" id="markAllReadBtn" aria-label="Отметить все как прочитанные">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                <polyline points="15 3 21 3 21 9"/>
+                                <line x1="10" y1="14" x2="21" y2="3"/>
+                            </svg>
+                            Отметить все прочитанными
+                        </button>
+                    </div>
+                    <div class="content-card-body">
+                        <div class="notifications-list" id="notificationsList" role="region" aria-label="Список уведомлений"></div>
+
+                        <div class="empty-state" id="emptyNotifications" style="display: none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                            </svg>
+                            <p>Нет уведомлений</p>
+                            <span>Когда появятся новые, они будут здесь</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MESSAGES PANEL -->
+            <div class="tab-panel" id="messagesPanel" role="tabpanel" aria-labelledby="tab-messages" hidden>
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <h2 class="content-card-title">Чаты</h2>
+                        <button class="btn btn-primary" id="newChatBtn" aria-label="Новый чат">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <line x1="12" y1="5" x2="12" y2="19"/>
+                                <line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            Новый чат
+                        </button>
+                    </div>
+
+                    <div class="messages-container" id="messagesContainer">
+                        <aside class="messages-sidebar" id="messagesSidebar" role="complementary" aria-label="Список чатов">
+                            <div class="chat-search">
+                                <input type="search" class="chat-search-input" placeholder="Поиск чатов..." aria-label="Поиск чатов" id="chatSearch">
+                            </div>
+                            <div class="chat-list" id="chatList" role="listbox" aria-label="Чаты"></div>
+                        </aside>
+                        <div class="messages-main" id="messagesMain">
+                            <div class="chat-placeholder" id="chatPlaceholder" role="status">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                </svg>
+                                <p>Выберите чат</p>
+                                <span>Или начните новый</span>
+                            </div>
+                            <div class="chat-active" id="chatActive" style="display: none;" role="region" aria-label="Активный чат">
+                                <div class="chat-header">
+                                    <div class="chat-user-avatar" id="chatUserAvatar">
+                                        <span class="avatar-text"></span>
+                                    </div>
+                                    <div class="chat-user-info">
+                                        <span class="chat-user-name" id="chatUserName"></span>
+                                        <span class="chat-user-status" id="chatUserStatus">
+                                            <span class="status-dot" id="chatStatusDot"></span>
+                                            <span id="chatUserRole"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="chat-messages" id="chatMessages" role="log" aria-live="polite"></div>
+                                <div class="chat-input-area">
+                                    <div class="chat-input-wrapper">
+                                        <textarea class="chat-input" id="chatInput" placeholder="Сообщение..." aria-label="Текст сообщения" rows="1"></textarea>
+                                        <button class="chat-send-btn" id="sendBtn" aria-label="Отправить" disabled>
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="page-footer">
+            <div class="page-footer__content">
+                <ul class="page-footer__menu">
+                    <li class="page-footer__menu-item"><a href="#" class="page-footer__menu-link" onclick="return false;">О проекте</a></li>
+                    <li class="page-footer__menu-item"><a href="#" class="page-footer__menu-link" onclick="return false;">Новости</a></li>
+                    <li class="page-footer__menu-item"><a href="#" class="page-footer__menu-link" onclick="return false;">Служба поддержки</a></li>
+                    <li class="page-footer__menu-item"><a href="#" class="page-footer__menu-link" onclick="return false;">Контакты</a></li>
+                </ul>
+                <div class="page-footer__bottom">
+                    <a href="#" class="page-footer__agreement" onclick="return false;">Пользовательское соглашение</a>
+                    <div class="page-footer__age">6+</div>
+                    <div class="page-footer__copyright">© 2015-2026 "Московская область"</div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- GRADE MODAL -->
+    <div id="gradeModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="gradeModalTitle" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="gradeModalTitle">Детали оценки</h2>
+                <button class="modal-close" id="gradeModalClose" aria-label="Закрыть">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="gradeModalBody"></div>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="settings.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

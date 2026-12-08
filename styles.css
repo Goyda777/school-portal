@@ -35,6 +35,12 @@
     --header-height: 48px;
     --nav-height: 40px;
     --base-scale: 0.85;
+    --success-bg: #DCFCE7;
+    --accent-blue-bg: #DBEAFE;
+    --accent-orange-bg: #FFEDD5;
+    --accent-purple-bg: #F3E8FF;
+    --danger-bg: #FEF2F2;
+    --danger-border: #FECACA;
 }
 
 *, *::before, *::after {
@@ -95,6 +101,12 @@ body.theme-dark {
     --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
     --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
     --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.7);
+    --success-bg: #14321F;
+    --accent-blue-bg: #12283F;
+    --accent-orange-bg: #33240F;
+    --accent-purple-bg: #2A1F3D;
+    --danger-bg: #331A1A;
+    --danger-border: #4A2424;
 }
 
 body.theme-light {
@@ -4639,7 +4651,7 @@ body {
 
 /* ---------- Шапка ---------- */
 .header {
-    background: #FFFFFF;
+    background: var(--bg-card);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     border-bottom: none;
@@ -4649,7 +4661,7 @@ body {
 }
 
 .header.scrolled {
-    background: #FFFFFF;
+    background: var(--bg-card);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
 }
 
@@ -4694,7 +4706,7 @@ body {
     height: 34px;
     border: 1px solid var(--border);
     border-radius: 3px;
-    background: #FFFFFF;
+    background: var(--bg-card);
     font-family: inherit;
     font-size: 13px;
     color: var(--text);
@@ -4802,7 +4814,7 @@ body {
 
 /* ---------- Главное меню ---------- */
 .main-nav {
-    background: #FFFFFF;
+    background: var(--bg-card);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     border-bottom: none;
@@ -4959,7 +4971,7 @@ body {
 }
 
 .content-card {
-    background: #FFFFFF;
+    background: var(--bg-card);
     border-radius: 8px;
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.06);
     margin-bottom: 20px;
@@ -5004,7 +5016,7 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0;
-    background: #FFFFFF;
+    background: var(--bg-card);
     border: 1px solid var(--primary-border);
     border-radius: 8px;
     padding: 1px;
@@ -5036,7 +5048,7 @@ body {
 }
 
 .rating-tab:hover {
-    background: #EFF6FF;
+    background: var(--primary-bg);
 }
 
 .rating-tab.active {
@@ -5060,7 +5072,7 @@ body {
     font-size: 18px;
     font-weight: 700;
     color: var(--mos-accent);
-    background: #EFF6FF;
+    background: var(--primary-bg);
     border-radius: 8px;
     padding: 2px 12px;
 }
@@ -5084,13 +5096,13 @@ body {
 }
 
 .btn-secondary {
-    background: #FFFFFF;
+    background: var(--bg-card);
     color: var(--mos-blue);
     border: 1px solid var(--mos-blue);
 }
 
 .btn-secondary:hover {
-    background: #EFF6FF;
+    background: var(--primary-bg);
 }
 
 .btn-danger {
@@ -5108,7 +5120,7 @@ body {
     font-size: 13px;
     border: 1px solid var(--border);
     border-radius: 3px;
-    background: #FFFFFF;
+    background: var(--bg-card);
     color: var(--text);
     padding: 8px 12px;
 }
@@ -5142,7 +5154,7 @@ body {
 }
 
 .summary-card {
-    background: #FFFFFF;
+    background: var(--bg-card);
     border: 1px solid var(--border-light);
     border-radius: 8px;
     padding: 12px;
@@ -5164,7 +5176,7 @@ body {
     width: 32px;
     height: 32px;
     border-radius: 8px;
-    background: #EFF6FF !important;
+    background: var(--primary-bg) !important;
     color: var(--card-color, var(--mos-blue)) !important;
 }
 
@@ -5202,7 +5214,7 @@ body {
 }
 
 .subject-card {
-    background: #FFFFFF;
+    background: var(--bg-card);
     border: 1px solid var(--primary-border);
     border-radius: 8px;
     box-shadow: none;
@@ -5215,7 +5227,7 @@ body {
 }
 
 .subject-header {
-    background: #EFF6FF;
+    background: var(--primary-bg);
     border-bottom: 1px solid var(--primary-border);
     padding: 10px 14px;
 }
@@ -5264,7 +5276,7 @@ body {
 }
 
 .grade-item {
-    background: #FFFFFF;
+    background: var(--bg-card);
     border: 1px solid var(--border-light);
     border-radius: 6px;
     padding: 8px 10px;
@@ -5276,7 +5288,7 @@ body {
 }
 
 .grade-item:hover {
-    background: #EFF6FF;
+    background: var(--bg-hover);
     border-color: var(--mos-blue-light);
     box-shadow: none;
     transform: none;
@@ -5324,7 +5336,7 @@ body {
 
 /* ---------- Расписание ---------- */
 .day-selector {
-    background: #EFF6FF;
+    background: var(--primary-bg);
     border: 1px solid var(--primary-border);
     border-radius: 8px;
     padding: 8px;
@@ -5332,7 +5344,7 @@ body {
 }
 
 .day-card {
-    background: #FFFFFF;
+    background: var(--bg-card);
     border: 1px solid var(--primary-border);
     border-radius: 8px;
 }
@@ -5379,7 +5391,7 @@ body {
     font-size: 13px;
     font-weight: 600;
     color: var(--primary);
-    background: #EFF6FF;
+    background: var(--primary-bg);
     border-radius: 8px;
     padding: 4px 12px;
 }
@@ -5410,15 +5422,15 @@ body {
     border: 1px solid var(--border-light);
     padding: 4px;
     vertical-align: top;
-    background: #FFFFFF;
+    background: var(--bg-card);
 }
 
 .schedule-table td.today-column {
-    background: #EFF6FF;
+    background: var(--primary-bg);
 }
 
 .schedule-table td.time-col {
-    background: #F8FAFC;
+    background: var(--bg-hover);
     font-weight: 600;
     color: var(--primary);
     white-space: nowrap;
@@ -5432,7 +5444,7 @@ body {
 }
 
 .lesson {
-    background: #FFFFFF;
+    background: var(--bg-card);
     border: 1px solid var(--primary-border);
     border-left: 3px solid var(--mos-accent);
     border-radius: 4px;
@@ -5441,7 +5453,7 @@ body {
 }
 
 .lesson:hover {
-    background: #EFF6FF;
+    background: var(--bg-hover);
     transform: none;
 }
 
@@ -5475,7 +5487,7 @@ body {
 
 /* ---------- Домашние задания ---------- */
 .homework-day {
-    background: #FFFFFF;
+    background: var(--bg-card);
     border: 1px solid var(--primary-border);
     border-radius: 8px;
     margin-bottom: 12px;
@@ -5483,7 +5495,7 @@ body {
 }
 
 .homework-day-header {
-    background: #EFF6FF;
+    background: var(--primary-bg);
     padding: 10px 14px;
     border-bottom: 1px solid var(--primary-border);
 }
@@ -5516,7 +5528,7 @@ body {
 }
 
 .homework-item {
-    background: #FFFFFF;
+    background: var(--bg-card);
     border: 1px solid var(--border-light);
     border-radius: 6px;
     padding: 10px;
@@ -5524,7 +5536,7 @@ body {
 }
 
 .homework-item:hover {
-    background: #EFF6FF;
+    background: var(--bg-hover);
     border-color: var(--mos-blue-light);
     box-shadow: none;
     transform: none;
@@ -5574,7 +5586,7 @@ body {
 
 /* ---------- Уведомления ---------- */
 .notification-item {
-    background: #FFFFFF;
+    background: var(--bg-card);
     border: 1px solid var(--border-light);
     border-radius: 6px;
     padding: 10px 12px;
@@ -5583,7 +5595,7 @@ body {
 }
 
 .notification-item.unread {
-    background: #EFF6FF;
+    background: var(--primary-bg);
     border-color: var(--mos-blue-light);
 }
 
@@ -5601,7 +5613,7 @@ body {
 
 .notification-icon.grade { background: #E8F5E9; color: #2E7D32; }
 .notification-icon.homework { background: #FFF3E0; color: #E65100; }
-.notification-icon.schedule { background: #EFF6FF; color: var(--mos-accent); }
+.notification-icon.schedule { background: var(--primary-bg); color: var(--mos-accent); }
 .notification-icon.message { background: #F3E5F5; color: #8E24AA; }
 .notification-icon.system { background: #ECEFF1; color: #546E7A; }
 
@@ -5622,7 +5634,7 @@ body {
 }
 
 .notification-subject {
-    background: #EFF6FF;
+    background: var(--primary-bg);
     color: var(--mos-accent);
     border-radius: 10px;
     padding: 1px 8px;
@@ -5649,7 +5661,7 @@ body {
 }
 
 .messages-sidebar {
-    background: #F8FAFC;
+    background: var(--bg-hover);
     border-right: 1px solid var(--border-light);
 }
 
@@ -5669,13 +5681,13 @@ body {
 }
 
 .chat-item:hover {
-    background: #EFF6FF;
+    background: var(--bg-hover);
     border-color: var(--primary-border);
     transform: none;
 }
 
 .chat-item.active {
-    background: #EFF6FF;
+    background: var(--primary-bg);
     border-color: var(--mos-blue-light);
 }
 
@@ -5711,7 +5723,7 @@ body {
 }
 
 .chat-header {
-    background: #EFF6FF;
+    background: var(--primary-bg);
     border-bottom: 1px solid var(--primary-border);
 }
 
@@ -5731,7 +5743,7 @@ body {
 }
 
 .chat-messages {
-    background: #F8FAFC;
+    background: var(--bg-hover);
     padding: 12px;
 }
 
@@ -5748,7 +5760,7 @@ body {
 }
 
 .message-text {
-    background: #FFFFFF;
+    background: var(--bg-card);
     border: 1px solid var(--border-light);
     border-radius: 2px 8px 8px 8px;
     padding: 8px 12px;
@@ -5770,7 +5782,7 @@ body {
 }
 
 .chat-input-area {
-    background: #FFFFFF;
+    background: var(--bg-card);
     border-top: 1px solid var(--border-light);
     padding: 10px;
 }
@@ -5817,7 +5829,7 @@ body {
 
 /* ---------- Подвал ---------- */
 .page-footer {
-    background: #FFFFFF;
+    background: var(--bg-card);
     border-top: 1px solid rgba(213, 213, 213, 0.5);
     margin-top: 20px;
 }
@@ -6049,3 +6061,12 @@ body.grade-mode-teacher .grade-item:hover {
 .rating-score-label { font-size: 12px; color: var(--text-secondary); }
 .rating-tab-link { display: inline-flex; align-items: center; }
 .page-footer__menu-item { list-style: none; }
+
+/* ---------- Статусные плашки в тёмной теме ---------- */
+body.theme-dark .homework-status.pending { background: #33240F; color: #F7A840; }
+body.theme-dark .homework-status.done { background: #14321F; color: #4ADE80; }
+body.theme-dark .homework-status.overdue { background: #331A1A; color: #F87171; }
+body.theme-dark .notification-icon.grade { background: #14321F; color: #4ADE80; }
+body.theme-dark .notification-icon.homework { background: #33240F; color: #F7A840; }
+body.theme-dark .notification-icon.message { background: #2A1F3D; color: #A78BFA; }
+body.theme-dark .notification-icon.system { background: var(--bg-hover); color: var(--text-secondary); }

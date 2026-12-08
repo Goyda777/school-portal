@@ -4619,10 +4619,10 @@ body.grade-mode-student .grade-detail-btn {
     --primary-light: #2F80ED;
     --primary-bg: #EFF6FF;
     --primary-border: #E5EAF0;
-    --mos-blue: #0073AE;
+    --mos-blue: #0273B2;
     --mos-blue-dark: #006196;
-    --mos-blue-light: #61A5E3;
-    --mos-accent: #2F80ED;
+    --mos-blue-light: #76B9EA;
+    --mos-accent: #00BAE5;
     --mos-green: #BED639;
     --mos-orange: #F69220;
     --bg: #F4F4F4;
@@ -4824,8 +4824,8 @@ body {
 }
 
 .nav-container {
-    max-width: 1440px;
-    padding: 0 20px;
+    max-width: 960px;
+    padding: 0 10px;
     overflow: visible;
     align-items: stretch;
     gap: 0;
@@ -4965,8 +4965,8 @@ body {
 
 /* ---------- Контент ---------- */
 .main-content {
-    max-width: 1440px;
-    padding: 20px 20px 0;
+    max-width: 960px;
+    padding: 20px 10px 0;
     min-height: calc(100vh - 240px);
 }
 

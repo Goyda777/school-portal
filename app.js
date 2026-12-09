@@ -237,6 +237,17 @@ function setupEventListeners() {
         });
     }
 
+    const ratingBtn = document.getElementById('ratingBtn');
+    const ratingModalClose = document.getElementById('ratingModalClose');
+    const ratingModal = document.getElementById('ratingModal');
+    if (ratingBtn) ratingBtn.addEventListener('click', openRatingModal);
+    if (ratingModalClose) ratingModalClose.addEventListener('click', closeRatingModal);
+    if (ratingModal) {
+        ratingModal.addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) closeRatingModal();
+        });
+    }
+
     const sendBtn = document.getElementById('sendBtn');
     const chatInput = document.getElementById('chatInput');
     if (sendBtn) sendBtn.addEventListener('click', sendMessage);
@@ -292,6 +303,7 @@ function handleHeaderScroll() {
 function handleKeydown(e) {
     if (e.key === 'Escape') {
         closeGradeModal();
+        closeRatingModal();
         closeHomeworkModal();
         closeLessonModal();
         const userDropdown = document.getElementById('userDropdown');
@@ -510,6 +522,61 @@ function renderRating(source = gradesData) {
     }
     const avg = allGrades.reduce((sum, g) => sum + g.value, 0) / allGrades.length;
     el.textContent = `${Math.round((avg / 5) * 100)} %`;
+}
+
+function openRatingModal() {
+    const modal = document.getElementById('ratingModal');
+    const body = document.getElementById('ratingModalBody');
+    if (!modal || !body) return;
+
+    const periodSelect = document.getElementById('periodSelect');
+    const periodGrades = filterGradesByPeriod(periodSelect ? periodSelect.value : 'current');
+    const rows = Object.keys(periodGrades)
+        .map(subject => {
+            const list = periodGrades[subject];
+            const avg = list.reduce((sum, g) => sum + g.value, 0) / list.length;
+            return { subject, avg, count: list.length, info: getSubjectInfo(subject) };
+        })
+        .sort((a, b) => b.avg - a.avg);
+
+    const allGrades = Object.values(periodGrades).flat();
+    const overall = allGrades.length
+        ? Math.round((allGrades.reduce((sum, g) => sum + g.value, 0) / allGrades.length / 5) * 100)
+        : null;
+
+    body.innerHTML = `
+        <div class="rating-overview">
+            <div class="rating-overview-value">${overall === null ? '—' : overall + ' %'}</div>
+            <div class="rating-overview-label">Общий рейтинг · оценок: ${allGrades.length}</div>
+        </div>
+        ${rows.length ? `<div class="rating-list">
+            ${rows.map((row, i) => `
+                <div class="rating-row" style="animation-delay: ${i * 40}ms">
+                    <div class="rating-row-place">${i + 1}</div>
+                    <div class="rating-row-info">
+                        <div class="rating-row-name">${row.info.name}</div>
+                        <div class="rating-row-meta">Оценок: ${row.count}</div>
+                    </div>
+                    <div class="rating-row-bar">
+                        <div class="rating-row-fill" style="width: ${Math.round((row.avg / 5) * 100)}%"></div>
+                    </div>
+                    <div class="rating-row-avg">${row.avg.toFixed(1)}</div>
+                </div>
+            `).join('')}
+        </div>` : `<div class="rating-empty">Нет оценок за выбранный период</div>`}
+    `;
+
+    modal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    document.getElementById('ratingModalClose')?.focus();
+}
+
+function closeRatingModal() {
+    const modal = document.getElementById('ratingModal');
+    if (modal && modal.style.display !== 'none') {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+    }
 }
 
 function renderSummaryCards(source = gradesData) {

@@ -1030,6 +1030,12 @@ body.theme-light {
     overflow: hidden;
 }
 
+.btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
 .btn::before {
     content: '';
     position: absolute;
@@ -3242,15 +3248,11 @@ body.theme-light {
     }
 
     .nav-tabs {
-        padding: 0 12px;
-    }
-
-    .nav-tab span {
-        display: none;
+        padding: 0;
     }
 
     .nav-tab {
-        padding: 12px;
+        padding: 0 12px;
     }
 
     .main-content {
@@ -6044,6 +6046,109 @@ body.grade-mode-teacher .grade-item:hover {
 .rating-score-label { font-size: 12px; color: var(--text-secondary); }
 .rating-tab-link { display: inline-flex; align-items: center; }
 .page-footer__menu-item { list-style: none; }
+
+/* Модалка рейтинга */
+.rating-overview {
+    text-align: center;
+    padding: 8px 0 20px;
+    border-bottom: 1px solid #F0F3F7;
+    margin-bottom: 16px;
+}
+
+.rating-overview-value {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--mos-accent);
+    line-height: 1.1;
+}
+
+.rating-overview-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.rating-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rating-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg-hover);
+    animation: cardEnter 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.rating-row-place {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    border-radius: 50%;
+    background: var(--mos-blue);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rating-row-info {
+    flex: 1 1 140px;
+    min-width: 0;
+}
+
+.rating-row-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rating-row-meta {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.rating-row-bar {
+    flex: 1 1 80px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--bg-card);
+    overflow: hidden;
+}
+
+.rating-row-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--mos-accent);
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.rating-row-avg {
+    flex: 0 0 34px;
+    text-align: right;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.rating-empty {
+    text-align: center;
+    padding: 24px 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+body.theme-dark .rating-overview { border-bottom-color: var(--border); }
+body.theme-dark .rating-row { background: var(--bg-hover); }
 
 /* ---------- Статусные плашки в тёмной теме ---------- */
 body.theme-dark .homework-status.pending { background: #33240F; color: #F7A840; }

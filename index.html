@@ -159,13 +159,13 @@
                         <div class="rating-tabs" role="tablist" aria-label="Период оценок">
                             <button class="rating-tab active" data-period="current" role="tab" aria-selected="true">Текущая</button>
                             <button class="rating-tab" data-period="1" role="tab" aria-selected="false">За период</button>
-                            <a href="#" class="rating-tab rating-tab-link" onclick="return false;">
+                            <button type="button" class="rating-tab rating-tab-link" id="ratingBtn">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                                     <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
                                     <polyline points="17 6 23 6 23 12"/>
                                 </svg>
                                 Рейтинг
-                            </a>
+                            </button>
                         </div>
                         <div class="rating-score">
                             <span class="rating-score-label">Рейтинг</span>
@@ -453,6 +453,22 @@
                 </button>
             </div>
             <div class="modal-body" id="gradeModalBody"></div>
+        </div>
+    </div>
+
+    <!-- RATING MODAL -->
+    <div id="ratingModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="ratingModalTitle" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="ratingModalTitle">Рейтинг по предметам</h2>
+                <button class="modal-close" id="ratingModalClose" aria-label="Закрыть">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="ratingModalBody"></div>
         </div>
     </div>
 

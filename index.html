@@ -616,5 +616,26 @@
 
     <script src="settings.js?v=20261209b"></script>
     <script src="app.js?v=20261209c"></script>
+    <script>
+        // Inline so a cached app.js can't break #tab deep links
+        (function () {
+            function openHashTab() {
+                var name = location.hash.slice(1);
+                var panel = name && document.getElementById(name + 'Panel');
+                if (!panel || !panel.classList.contains('tab-panel')) return;
+                document.querySelectorAll('.tab-panel').forEach(function (p) {
+                    p.classList.toggle('active', p === panel);
+                    p.hidden = p !== panel;
+                });
+                document.querySelectorAll('.nav-tab').forEach(function (t) {
+                    var on = t.dataset.tab === name;
+                    t.classList.toggle('active', on);
+                    t.setAttribute('aria-selected', on);
+                });
+            }
+            window.addEventListener('hashchange', openHashTab);
+            document.addEventListener('DOMContentLoaded', openHashTab);
+        })();
+    </script>
 </body>
 </html>

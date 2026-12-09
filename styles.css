@@ -6319,3 +6319,592 @@ body.theme-dark .notification-icon.system { background: var(--bg-hover); color: 
     padding: 8px 16px;
     font-size: 12px;
 }
+
+/* ============================================================
+   DESIGN ENRICHMENT
+   Глубина и детали поверх mosreg-слоя: мягкие тени, аккуратные
+   состояния наведения, тёмная тема, читаемые таблицы и меню.
+   ============================================================ */
+
+/* ---------- Базовая типографика и фон ---------- */
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body.theme-dark {
+    --bg: #0F172A;
+    --bg-card: #1E293B;
+    --bg-hover: #253449;
+    --border: #334155;
+    --border-light: #2D3B50;
+    --primary-border: #334155;
+    --text: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --primary-bg: #16233B;
+}
+
+body.theme-dark .main-nav,
+body.theme-dark .header,
+body.theme-dark .page-footer {
+    background: var(--bg-card);
+}
+
+body.theme-dark .content-card,
+body.theme-dark .summary-card,
+body.theme-dark .subject-card,
+body.theme-dark .homework-day,
+body.theme-dark .day-card,
+body.theme-dark .modal,
+body.theme-dark .user-dropdown {
+    border-color: var(--border);
+}
+
+body.theme-dark .subject-header,
+body.theme-dark .homework-day-header,
+body.theme-dark .chat-header,
+body.theme-dark .day-selector {
+    background: var(--primary-bg);
+    border-color: var(--border);
+}
+
+body.theme-dark .schedule-table td {
+    background: var(--bg-card);
+    border-color: var(--border-light);
+}
+
+body.theme-dark .schedule-table td.today-column {
+    background: var(--primary-bg);
+}
+
+body.theme-dark .schedule-table td.time-col {
+    background: var(--bg-hover);
+    color: var(--text);
+}
+
+body.theme-dark .lesson {
+    background: var(--bg-hover);
+    border-color: var(--border);
+    border-left-color: var(--mos-accent);
+}
+
+body.theme-dark .messages-sidebar,
+body.theme-dark .chat-messages {
+    background: var(--bg-hover);
+}
+
+body.theme-dark .message-text {
+    background: var(--bg-card);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+body.theme-dark .search-input,
+body.theme-dark .chat-input,
+body.theme-dark .chat-search-input,
+body.theme-dark .select {
+    background: var(--bg-hover);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+body.theme-dark .logo-text {
+    color: var(--text);
+}
+
+body.theme-dark .modal-header {
+    background: var(--bg-card);
+    border-bottom-color: var(--border);
+}
+
+body.theme-dark .form-group input,
+body.theme-dark .form-group select,
+body.theme-dark .form-group textarea {
+    background: var(--bg-hover);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+body.theme-dark .modal-overlay {
+    background: rgba(2, 6, 23, 0.7);
+}
+
+body.theme-dark .page-footer__content,
+body.theme-dark .page-footer__menu-link,
+body.theme-dark .page-footer__agreement {
+    color: var(--text-secondary);
+}
+
+/* ---------- Шапка ---------- */
+.header-wrapper {
+    align-items: center;
+}
+
+.logo-icon svg {
+    display: block;
+    border-radius: 4px;
+    transition: transform var(--transition);
+}
+
+.logo:hover .logo-icon svg {
+    transform: scale(1.05);
+}
+
+.header-links__link {
+    padding-bottom: 2px;
+}
+
+.notification-bell {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background var(--transition), color var(--transition);
+}
+
+.notification-bell:hover {
+    background: var(--primary-bg);
+}
+
+.notification-bell svg {
+    width: 22px;
+    height: 22px;
+}
+
+.user-avatar {
+    transition: box-shadow var(--transition), background var(--transition);
+}
+
+.user-dropdown {
+    padding: 4px;
+}
+
+.user-info {
+    border-radius: 4px;
+}
+
+.dropdown-item {
+    padding: 9px 10px;
+}
+
+/* ---------- Главное меню ---------- */
+.nav-tabs {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.nav-tab {
+    position: relative;
+}
+
+.nav-tab + .nav-tab::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 25%;
+    height: 50%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.nav-tab.active + .nav-tab::after,
+.nav-tab.active::after {
+    display: none;
+}
+
+.nav-tab.active {
+    box-shadow: inset 0 -3px 0 var(--mos-green);
+}
+
+.nav-tab svg {
+    opacity: 0.9;
+}
+
+.nav-tab.active svg {
+    opacity: 1;
+}
+
+.journal-zoom {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    background: var(--bg-card);
+    padding: 2px;
+}
+
+.journal-zoom-btn {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background var(--transition);
+}
+
+.journal-zoom-btn:hover {
+    background: var(--primary-bg);
+}
+
+.journal-zoom-btn svg path {
+    fill: var(--text-secondary);
+}
+
+.journal-zoom-btn:hover svg path {
+    fill: var(--mos-blue);
+}
+
+.journal-zoom-btn svg rect {
+    stroke: var(--border);
+}
+
+.journal-zoom-value {
+    min-width: 40px;
+    text-align: center;
+}
+
+/* ---------- Контент и карточки ---------- */
+.content-card {
+    box-shadow: 0 1px 2px rgba(15, 49, 89, 0.06), 0 2px 8px rgba(15, 49, 89, 0.04);
+}
+
+.content-card-header {
+    background: var(--bg-card);
+}
+
+.content-card-title {
+    letter-spacing: -0.01em;
+}
+
+.summary-card {
+    transition: border-color var(--transition), box-shadow var(--transition);
+    position: relative;
+}
+
+.summary-card::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--card-color, var(--mos-blue));
+    opacity: 0.85;
+}
+
+.summary-value {
+    line-height: 1.15;
+}
+
+.summary-card:hover {
+    box-shadow: 0 4px 12px rgba(15, 49, 89, 0.1);
+}
+
+.subject-card {
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.subject-card:hover {
+    border-color: var(--mos-blue-light);
+    box-shadow: 0 4px 12px rgba(15, 49, 89, 0.1);
+}
+
+.grade-item {
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.grade-item:hover {
+    background: var(--primary-bg);
+    border-color: var(--mos-blue-light);
+}
+
+.grade-value {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ---------- Расписание ---------- */
+.schedule-table-wrapper {
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+}
+
+.schedule-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.schedule-table tbody tr:nth-child(even) td:not(.today-column) {
+    background: #FAFBFC;
+}
+
+body.theme-dark .schedule-table tbody tr:nth-child(even) td:not(.today-column) {
+    background: var(--bg-hover);
+}
+
+.schedule-table td.today-column {
+    box-shadow: inset 0 0 0 1px rgba(0, 186, 229, 0.25);
+}
+
+.lesson {
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.lesson:hover {
+    border-left-color: var(--mos-blue);
+    background: var(--primary-bg);
+}
+
+.schedule-actions,
+.homework-actions,
+.notifications-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Домашние задания ---------- */
+.homework-day {
+    box-shadow: 0 1px 2px rgba(15, 49, 89, 0.05);
+}
+
+.homework-item {
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.homework-day-badge {
+    box-shadow: 0 1px 2px rgba(0, 115, 174, 0.3);
+}
+
+/* ---------- Уведомления и чаты ---------- */
+.notification-item {
+    transition: background var(--transition), border-color var(--transition);
+    cursor: pointer;
+}
+
+.notification-item.unread {
+    box-shadow: inset 3px 0 0 var(--mos-blue);
+}
+
+.notification-item.unread .notification-title {
+    color: var(--mos-blue-dark);
+}
+
+body.theme-dark .notification-item.unread .notification-title {
+    color: var(--mos-blue-light);
+}
+
+.chat-item.active {
+    box-shadow: inset 3px 0 0 var(--mos-blue);
+}
+
+.chat-unread {
+    border-radius: 8px;
+    min-width: 18px;
+    height: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.chat-send-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+}
+
+.chat-send-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ---------- Модалки и формы ---------- */
+.modal-overlay {
+    z-index: 1000;
+}
+
+.modal {
+    max-height: calc(100vh - 40px);
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-body {
+    flex: 1 1 auto;
+}
+
+.modal-header {
+    border-radius: 16px 16px 0 0;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.modal-actions {
+    padding-top: 4px;
+    border-top: 1px solid var(--border-light);
+    margin-top: 18px;
+    padding-top: 16px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Кнопки ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    line-height: 1.2;
+    transition: background var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+    transform: translateY(1px);
+}
+
+/* ---------- Подвал ---------- */
+.page-footer__content {
+    line-height: 1.6;
+}
+
+/* ---------- Скроллбар ---------- */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #C7D0DA;
+    border-radius: 5px;
+    border: 2px solid var(--bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #A5B2C1;
+}
+
+body.theme-dark ::-webkit-scrollbar-thumb {
+    background: #3B4A60;
+    border-color: var(--bg);
+}
+
+/* ---------- Адаптив: иконки вкладок остаются на мобильном ---------- */
+@media (max-width: 620px) {
+    .nav-tab {
+        padding: 0 10px;
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .nav-tab svg {
+        display: block;
+        width: 14px;
+        height: 14px;
+    }
+
+    .nav-tabs {
+        border-radius: 5px 5px 0 0;
+    }
+
+    .summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .summary-card {
+        padding: 10px;
+    }
+
+    .summary-value {
+        font-size: 18px;
+    }
+
+    .content-card-body {
+        padding: 10px;
+    }
+
+    .modal {
+        border-radius: 12px;
+    }
+
+    .modal-header {
+        padding: 16px 16px 12px;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .modal-body {
+        padding: 16px;
+    }
+
+    .modal-title {
+        font-size: 17px;
+    }
+
+    .schedule-table {
+        font-size: 11px;
+    }
+
+    .schedule-table th,
+    .schedule-table td {
+        padding: 4px 3px;
+    }
+
+    .messages-container {
+        min-height: 0;
+    }
+
+    .page-footer__menu {
+        gap: 6px 16px;
+    }
+}
+
+@media (max-width: 400px) {
+    .nav-tab {
+        padding: 0 8px;
+        font-size: 10px;
+    }
+
+    .nav-tab svg {
+        display: none;
+    }
+
+    .header-links__link {
+        display: none;
+    }
+}

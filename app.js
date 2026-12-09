@@ -211,6 +211,10 @@ function setupEventListeners() {
         addLessonBtn.addEventListener('click', openLessonModal);
     }
 
+    document.getElementById('lessonForm')?.addEventListener('submit', saveLesson);
+    document.getElementById('homeworkForm')?.addEventListener('submit', saveHomeworkItem);
+    document.getElementById('notificationForm')?.addEventListener('submit', saveNotificationItem);
+
     const lessonModal = document.getElementById('lessonModal');
     if (lessonModal) {
         lessonModal.addEventListener('click', (e) => {

@@ -209,7 +209,6 @@ function setupSettingsListeners() {
     document.getElementById('exportDataBtn').addEventListener('click', exportData);
     document.getElementById('importDataBtn').addEventListener('click', () => document.getElementById('importFile').click());
     document.getElementById('importFile').addEventListener('change', importData);
-    document.getElementById('clearDataBtn').addEventListener('click', clearAllData);
 }
 
 function updateSetting(key, value) {
@@ -300,19 +299,6 @@ function importData(e) {
     };
     reader.readAsText(file);
     e.target.value = '';
-}
-
-function clearAllData() {
-    if (confirm('Вы уверены? Это необратимо удалит все оценки, настройки и историю.')) {
-        localStorage.removeItem(GRADES_KEY);
-        localStorage.removeItem(SETTINGS_KEY);
-        currentSettings = { ...defaultSettings };
-        saveSettings(currentSettings);
-        populateSettingsForm();
-        updateDataStats();
-        if (window.reloadGrades) window.reloadGrades();
-        showToast('Все данные очищены', 'success');
-    }
 }
 
 function setupGradeEditor() {

@@ -468,20 +468,20 @@ function renderGrades() {
             <div class="subject-card" style="animation-delay: ${index * 80}ms">
                 <div class="subject-header">
                     <div class="subject-info">
-                        <h3 class="subject-name">${subjectInfo.name}</h3>
+                        <h3 class="subject-name">${escapeHtml(subjectInfo.name)}</h3>
                     </div>
                     <div class="subject-avg">
                         <span class="subject-avg-value">${avgGrade}</span>
                         <span class="subject-avg-label">Средний балл</span>
                     </div>
                 </div>
-                <div class="grades-list" id="${subject}Grades">
+                <div class="grades-list" data-subject="${escapeHtml(subject)}">
                     ${subjectGrades.map((grade, gIndex) => `
                         <div class="grade-item" data-grade-id="${grade.id}" onclick="openGradeModal(${grade.id})" style="animation-delay: ${gIndex * 50}ms">
                             <div class="grade-main">
                                 <div class="grade-value grade-${grade.value}">${grade.value}</div>
                                 <div class="grade-info">
-                                    <div class="grade-type">${grade.type}</div>
+                                    <div class="grade-type">${escapeHtml(grade.type)}</div>
                                     <div class="grade-meta">
                                         <span class="grade-date">${formatDate(grade.date)}</span>
                                     </div>
@@ -691,8 +691,11 @@ function formatDate(dateStr) {
 }
 
 function openGradeModal(gradeId) {
-    const allGrades = Object.values(gradesData).flat();
-    const grade = allGrades.find(g => g.id === gradeId);
+    let grade = null;
+    for (const [subject, list] of Object.entries(gradesData)) {
+        const found = list.find(g => g.id === gradeId);
+        if (found) { grade = { ...found, subject: found.subject || subject }; break; }
+    }
     if (!grade) return;
 
     currentGradeDetail = grade;
@@ -707,8 +710,8 @@ function openGradeModal(gradeId) {
             <div class="grade-detail-header" style="--grade-color: ${gradeColor}">
                 <div class="grade-detail-value grade-${grade.value}">${grade.value}</div>
                 <div class="grade-detail-info">
-                    <div class="grade-detail-type">${grade.type}</div>
-                    <div class="grade-detail-subject">${grade.subject}</div>
+                    <div class="grade-detail-type">${escapeHtml(grade.type)}</div>
+                    <div class="grade-detail-subject">${escapeHtml(grade.subject)}</div>
                 </div>
             </div>
             <div class="grade-detail-fields">
@@ -766,8 +769,8 @@ function renderSchedule() {
                     <td class="${tdClass}">
                         <div class="lesson-cell">
                             <div class="lesson" style="animation-delay: ${timeIndex * 30 + dayIndex * 20}ms">
-                                <div class="lesson-name">${lesson.name}</div>
-                                ${lesson.room ? `<div class="lesson-room">${lesson.room}</div>` : ''}
+                                <div class="lesson-name">${escapeHtml(lesson.name)}</div>
+                                ${lesson.room ? `<div class="lesson-room">${escapeHtml(lesson.room)}</div>` : ''}
                                 <button class="lesson-delete" onclick="deleteLesson('${day}', '${time}')" aria-label="Удалить урок">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <line x1="18" y1="6" x2="6" y2="18"/>
@@ -973,11 +976,11 @@ function renderHomework(filter) {
             <div class="homework-items">
                 ${section.items.map((hw, hIndex) => `
                     <div class="homework-item" style="--subject-color: ${hw.color}; animation-delay: ${hIndex * 50}ms">
-                        <div class="homework-subject" style="background: ${hw.color}1a; color: ${hw.color}; border-color: ${hw.color};">
-                            ${hw.short}
+                        <div class="homework-subject" style="background: color-mix(in srgb, ${hw.color} 10%, transparent); color: ${hw.color}; border-color: ${hw.color};">
+                            ${escapeHtml(hw.short)}
                         </div>
                         <div class="homework-content">
-                            <div class="homework-title">${hw.title}</div>
+                            <div class="homework-title">${escapeHtml(hw.title)}</div>
                             <div class="homework-meta">
                                 <span class="homework-due">Сдать: ${formatDueDate(hw.dueDate)}</span>
                                 <span class="homework-status ${hw.status}">${hw.status === 'done' ? 'Выполнено' : hw.status === 'overdue' ? 'Просрочено' : 'В процессе'}</span>
@@ -1220,16 +1223,16 @@ function renderChats() {
              role="option"
              aria-selected="${currentChatId === chat.id}"
              style="animation-delay: ${index * 50}ms">
-            <div class="chat-avatar ${chat.online ? 'online' : ''}" style="background: ${chat.color}1a; color: ${chat.color}; border-color: ${chat.color};">
-                ${chat.avatar}
+            <div class="chat-avatar ${chat.online ? 'online' : ''}" style="background: color-mix(in srgb, ${chat.color} 10%, transparent); color: ${chat.color}; border-color: ${chat.color};">
+                ${escapeHtml(chat.avatar)}
             </div>
             <div class="chat-info">
                 <div class="chat-header-row">
-                    <span class="chat-name">${chat.name}</span>
+                    <span class="chat-name">${escapeHtml(chat.name)}</span>
                     <span class="chat-time">${chat.time}</span>
                 </div>
                 <div class="chat-last-message">
-                    <span>${chat.lastMessage}</span>
+                    <span>${escapeHtml(chat.lastMessage)}</span>
                     ${chat.unread > 0 ? `<span class="chat-unread">${chat.unread}</span>` : ''}
                 </div>
             </div>
@@ -1258,8 +1261,8 @@ function openChat(chatId) {
         chatUserStatus.innerHTML = `<span class="status-dot ${chat.online ? 'online' : ''}" id="chatStatusDot"></span> ${chat.online ? 'В сети' : 'Не в сети'}`;
     }
     if (chatUserAvatar) {
-        chatUserAvatar.innerHTML = `<span class="avatar-text">${chat.avatar}</span>`;
-        chatUserAvatar.style.background = `${chat.color}1a`;
+        chatUserAvatar.innerHTML = `<span class="avatar-text">${escapeHtml(chat.avatar)}</span>`;
+        chatUserAvatar.style.background = `color-mix(in srgb, ${chat.color} 10%, transparent)`;
         chatUserAvatar.style.color = chat.color;
         chatUserAvatar.style.borderColor = chat.color;
     }
@@ -1269,9 +1272,9 @@ function openChat(chatId) {
         const messages = messagesData[chatId] || [];
         chatMessages.innerHTML = messages.map((msg, index) => `
             <div class="message ${msg.sender === 'me' ? 'own' : ''}" style="animation-delay: ${index * 40}ms">
-                <div class="message-avatar">${msg.sender === 'me' ? 'Я' : chat.avatar}</div>
+                <div class="message-avatar">${msg.sender === 'me' ? 'Я' : escapeHtml(chat.avatar)}</div>
                 <div class="message-content">
-                    <div class="message-text">${msg.text}</div>
+                    <div class="message-text">${escapeHtml(msg.text)}</div>
                     <div class="message-time">${msg.time}</div>
                 </div>
             </div>

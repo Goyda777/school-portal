@@ -136,6 +136,11 @@ function init() {
     updateNotificationsBadge();
     changeZoom(0);
     startAnimations();
+
+    const hashTab = location.hash.slice(1);
+    if (hashTab && document.getElementById(`${hashTab}Panel`)) {
+        switchTab(hashTab);
+    }
 }
 
 window.reloadGrades = function() {
@@ -165,7 +170,16 @@ function setupEventListeners() {
 
     const notificationsBtn = document.getElementById('notificationsBtn');
     if (notificationsBtn) {
-        notificationsBtn.addEventListener('click', () => switchTab('notifications'));
+        notificationsBtn.addEventListener('click', () => {
+            const panel = document.getElementById('notificationsPanel');
+            if (panel && panel.classList.contains('tab-panel')) {
+                switchTab('notifications');
+            } else if (panel && panel.classList.contains('settings-panel') && typeof switchSettingsTab === 'function') {
+                switchSettingsTab('notifications');
+            } else {
+                location.href = 'index.html#notifications';
+            }
+        });
     }
 
     const logoutBtn = document.getElementById('logoutBtn');

@@ -1,72 +1,53 @@
 // gradesData is now loaded from settings.js (localStorage with fallback to defaults)
 let gradesData = {};
 
-const scheduleData = {
-    monday: [
-        { time: '08:30–09:10', name: 'Математика', teacher: 'Иванова М.П.', room: '304', type: '' },
-        { time: '09:20–10:00', name: 'Русский язык', teacher: 'Петрова А.С.', room: '201', type: '' },
-        { time: '10:15–10:55', name: 'Физика', teacher: 'Сидоров А.В.', room: '412', type: 'Лаб' },
-        { time: '11:05–11:45', name: 'Английский язык', teacher: 'Смирнова О.Д.', room: '205', type: '' },
-        { time: '12:00–12:40', name: 'История', teacher: 'Козлов С.И.', room: '108', type: '' },
-        { time: '12:50–13:30', name: 'Обществознание', teacher: 'Волкова Т.Н.', room: '108', type: '' },
-    ],
-    tuesday: [
-        { time: '08:30–09:10', name: 'Химия', teacher: 'Козлова Е.И.', room: '408', type: 'Лаб' },
-        { time: '09:20–10:00', name: 'Математика', teacher: 'Иванова М.П.', room: '304', type: '' },
-        { time: '10:15–10:55', name: 'Биология', teacher: 'Морозова Н.К.', room: '415', type: '' },
-        { time: '11:05–11:45', name: 'География', teacher: 'Соколов Д.М.', room: '112', type: '' },
-        { time: '12:00–12:40', name: 'Физкультура', teacher: 'Петров В.С.', room: 'Спортзал', type: '' },
-        { time: '12:50–13:30', name: 'Информатика', teacher: 'Новиков А.П.', room: '310', type: 'Практ' },
-    ],
-    wednesday: [
-        { time: '08:30–09:10', name: 'Русский язык', teacher: 'Петрова А.С.', room: '201', type: '' },
-        { time: '09:20–10:00', name: 'Литература', teacher: 'Соколова Е.В.', room: '203', type: '' },
-        { time: '10:15–10:55', name: 'Математика', teacher: 'Иванова М.П.', room: '304', type: '' },
-        { time: '11:05–11:45', name: 'Физика', teacher: 'Сидоров А.В.', room: '412', type: '' },
-        { time: '12:00–12:40', name: 'Английский язык', teacher: 'Смирнова О.Д.', room: '205', type: '' },
-        { time: '12:50–13:30', name: 'Химия', teacher: 'Козлова Е.И.', room: '408', type: '' },
-    ],
-    thursday: [
-        { time: '08:30–09:10', name: 'История', teacher: 'Козлов С.И.', room: '108', type: '' },
-        { time: '09:20–10:00', name: 'Обществознание', teacher: 'Волкова Т.Н.', room: '108', type: '' },
-        { time: '10:15–10:55', name: 'Биология', teacher: 'Морозова Н.К.', room: '415', type: 'Лаб' },
-        { time: '11:05–11:45', name: 'География', teacher: 'Соколов Д.М.', room: '112', type: '' },
-        { time: '12:00–12:40', name: 'Физкультура', teacher: 'Петров В.С.', room: 'Спортзал', type: '' },
-        { time: '12:50–13:30', name: 'Информатика', teacher: 'Новиков А.П.', room: '310', type: '' },
-    ],
-    friday: [
-        { time: '08:30–09:10', name: 'Математика', teacher: 'Иванова М.П.', room: '304', type: '' },
-        { time: '09:20–10:00', name: 'Русский язык', teacher: 'Петрова А.С.', room: '201', type: '' },
-        { time: '10:15–10:55', name: 'Физика', teacher: 'Сидоров А.В.', room: '412', type: '' },
-        { time: '11:05–11:45', name: 'Английский язык', teacher: 'Смирнова О.Д.', room: '205', type: '' },
-        { time: '12:00–12:40', name: 'Химия', teacher: 'Козлова Е.И.', room: '408', type: '' },
-        { time: '12:50–13:30', name: 'Классный час', teacher: 'Иванова М.П.', room: '304', type: '' },
-    ],
-    saturday: [
-        { time: '09:00–09:40', name: 'Электив: Олимп. математика', teacher: 'Иванова М.П.', room: '304', type: 'Электив' },
-        { time: '09:50–10:30', name: 'Электив: Практическая физика', teacher: 'Сидоров А.В.', room: '412', type: 'Электив' },
-    ]
+const SCHEDULE_KEY = 'schoolPortalSchedule';
+
+function loadSchedule() {
+    try {
+        const stored = localStorage.getItem(SCHEDULE_KEY);
+        return stored ? JSON.parse(stored) : {};
+    } catch {
+        return {};
+    }
+}
+
+function saveSchedule(data) {
+    localStorage.setItem(SCHEDULE_KEY, JSON.stringify(data));
+}
+
+const scheduleData = loadSchedule();
+
+const HOMEWORK_KEY = 'schoolPortalHomework';
+
+const SUBJECT_COLORS = {
+    'Математика': 'var(--primary)',
+    'Русский язык': 'var(--accent-blue)',
+    'Физика': 'var(--accent-orange)',
+    'Химия': 'var(--accent-purple)',
+    'Английский язык': 'var(--accent-green)',
+    'История': 'var(--accent-pink)',
+    'Биология': 'var(--success)',
+    'География': 'var(--accent-orange)',
+    'Информатика': 'var(--accent-purple)',
+    'Литература': 'var(--accent-blue)',
+    'Обществознание': 'var(--accent-pink)'
 };
 
-const homeworkData = {
-    today: [
-        { subject: 'Математика', short: 'Мат', color: 'var(--primary)', title: '§14, упр. 14.2, 14.5 (в тетради)', due: 'Завтра', dueDate: '2026-12-07', status: 'pending' },
-        { subject: 'Русский язык', short: 'Рус', color: 'var(--accent-blue)', title: 'Написать сочинение на тему "Зима в моём городе" (150-200 слов)', due: 'Завтра', dueDate: '2026-12-07', status: 'pending' },
-        { subject: 'Физика', short: 'Физ', color: 'var(--accent-orange)', title: 'Решить задачи 12-15 из сборника (раздел "Динамика")', due: 'Послезавтра', dueDate: '2026-12-08', status: 'pending' },
-    ],
-    tomorrow: [
-        { subject: 'Английский язык', short: 'Англ', color: 'var(--accent-green)', title: 'Выучить слова Unit 5 (стр. 45-46), упр. 3 в упр. книге', due: 'Через 2 дня', dueDate: '2026-12-08', status: 'pending' },
-        { subject: 'Химия', short: 'Хим', color: 'var(--accent-purple)', title: 'Запомнить таблицу растворимости солей, подготовиться к опросу', due: 'Через 2 дня', dueDate: '2026-12-08', status: 'pending' },
-        { subject: 'История', short: 'Ист', color: 'var(--accent-pink)', title: '§22, запомнить даты и термины, ответить на вопросы в конце параграфа', due: 'Через 3 дня', dueDate: '2026-12-09', status: 'pending' },
-    ],
-    week: [
-        { subject: 'Биология', short: 'Биол', color: 'var(--success)', title: 'Лабораторная работа: "Изучение строения клетки" (отчёт)', due: 'Пятница', dueDate: '2026-12-11', status: 'pending' },
-        { subject: 'География', short: 'Геогр', color: 'var(--accent-orange)', title: 'Карта: обозначить климатические зоны России', due: 'Пятница', dueDate: '2026-12-11', status: 'pending' },
-        { subject: 'Информатика', short: 'Инф', color: 'var(--accent-purple)', title: 'Проект: создать презентацию на тему "ИИ в современном мире"', due: 'Суббота', dueDate: '2026-12-12', status: 'pending' },
-        { subject: 'Обществознание', short: 'Общ', color: 'var(--accent-pink)', title: 'Подготовить доклад на тему "Права ребёнка в РФ"', due: 'Суббота', dueDate: '2026-12-12', status: 'pending' },
-        { subject: 'Литература', short: 'Лит', color: 'var(--accent-blue)', title: 'Прочитать "Мастер и Маргарита" гл. 1-5, вести читательский дневник', due: 'Понедельник', dueDate: '2026-12-14', status: 'pending' },
-    ]
-};
+function loadHomework() {
+    try {
+        const stored = localStorage.getItem(HOMEWORK_KEY);
+        return stored ? JSON.parse(stored) : [];
+    } catch {
+        return [];
+    }
+}
+
+function saveHomework(items) {
+    localStorage.setItem(HOMEWORK_KEY, JSON.stringify(items));
+}
+
+let homeworkItems = loadHomework();
 
 const notificationsData = [
     { id: 1, type: 'grade', title: 'Новая оценка по Математике', text: 'Получена оценка 5 за контрольную работу "Производные"', time: '10 мин назад', subject: 'Математика', unread: true },
@@ -116,7 +97,7 @@ let currentChatId = null;
 let currentGradeDetail = null;
 let currentWeekOffset = 0;
 let currentDayIndex = 0;
-let zoomLevel = 50;
+let zoomLevel = 100;
 let particles = [];
 
 const DAY_NAMES = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
@@ -130,6 +111,7 @@ function init() {
     if (typeof applySettings === 'function') {
         const settings = typeof loadSettings === 'function' ? loadSettings() : {};
         applySettings(settings);
+        if (settings.uiScale) zoomLevel = settings.uiScale;
     }
 
     if (typeof setupGradeEditor === 'function') {
@@ -138,6 +120,7 @@ function init() {
 
     renderGrades();
     renderSchedule();
+    setWeekIndicator();
     renderDayCards();
     renderHomework('week');
     renderNotifications();
@@ -209,6 +192,30 @@ function setupEventListeners() {
     const hwDateSelect = document.getElementById('hwDateSelect');
     if (hwDateSelect) {
         hwDateSelect.addEventListener('change', (e) => renderHomework(e.target.value));
+    }
+
+    const addHomeworkBtn = document.getElementById('addHomeworkBtn');
+    if (addHomeworkBtn) {
+        addHomeworkBtn.addEventListener('click', openHomeworkModal);
+    }
+
+    const addLessonBtn = document.getElementById('addLessonBtn');
+    if (addLessonBtn) {
+        addLessonBtn.addEventListener('click', openLessonModal);
+    }
+
+    const lessonModal = document.getElementById('lessonModal');
+    if (lessonModal) {
+        lessonModal.addEventListener('click', (e) => {
+            if (e.target === lessonModal) closeLessonModal();
+        });
+    }
+
+    const homeworkModal = document.getElementById('homeworkModal');
+    if (homeworkModal) {
+        homeworkModal.addEventListener('click', (e) => {
+            if (e.target === homeworkModal) closeHomeworkModal();
+        });
     }
 
     const weekPrev = document.getElementById('weekPrev');
@@ -285,6 +292,8 @@ function handleHeaderScroll() {
 function handleKeydown(e) {
     if (e.key === 'Escape') {
         closeGradeModal();
+        closeHomeworkModal();
+        closeLessonModal();
         const userDropdown = document.getElementById('userDropdown');
         if (userDropdown) userDropdown.classList.remove('open');
     }
@@ -359,22 +368,64 @@ function updateNotificationsBadge() {
     }
 }
 
+function getQuarterRange(quarter, now = new Date()) {
+    const year = now.getMonth() >= 8 ? now.getFullYear() : now.getFullYear() - 1;
+    const starts = [
+        new Date(year, 8, 1),
+        new Date(year, 10, 1),
+        new Date(year + 1, 0, 11),
+        new Date(year + 1, 3, 1)
+    ];
+    const ends = [
+        new Date(year, 9, 31),
+        new Date(year + 1, 0, 10),
+        new Date(year + 1, 2, 31),
+        new Date(year + 1, 4, 31)
+    ];
+    return { start: starts[quarter - 1], end: ends[quarter - 1] };
+}
+
+function getCurrentQuarter(now = new Date()) {
+    for (let q = 1; q <= 4; q++) {
+        const { start, end } = getQuarterRange(q, now);
+        if (now >= start && now <= end) return q;
+    }
+    return now.getMonth() >= 8 ? 1 : 4;
+}
+
+function filterGradesByPeriod(period) {
+    if (!period || period === 'year') return gradesData;
+    const now = new Date();
+    const range = period === 'current' ? getQuarterRange(getCurrentQuarter(now), now) : getQuarterRange(parseInt(period, 10), now);
+    const result = {};
+    Object.keys(gradesData).forEach(subject => {
+        const list = gradesData[subject].filter(g => {
+            const d = new Date(g.date);
+            return !isNaN(d) && d >= range.start && d <= range.end;
+        });
+        if (list.length) result[subject] = list;
+    });
+    return result;
+}
+
 function renderGrades() {
     const periodSelect = document.getElementById('periodSelect');
     const subjectFilter = document.getElementById('subjectFilter');
     const subjectFilterValue = subjectFilter ? subjectFilter.value : 'all';
+    const periodGrades = filterGradesByPeriod(periodSelect ? periodSelect.value : 'current');
 
-    renderSummaryCards();
+    renderSummaryCards(periodGrades);
+    renderRating(periodGrades);
 
     const grid = document.getElementById('subjectsGrid');
     const emptyGrades = document.getElementById('emptyGrades');
     if (!grid) return;
 
-    const subjects = Object.keys(gradesData);
+    const subjects = Object.keys(periodGrades);
     grid.innerHTML = subjects.map((subject, index) => {
         if (subjectFilterValue !== 'all' && subjectFilterValue !== subject) return '';
 
-        const subjectGrades = gradesData[subject];
+        const subjectGrades = periodGrades[subject];
         if (subjectGrades.length === 0) return '';
 
         const avgGrade = (subjectGrades.reduce((sum, g) => sum + g.value, 0) / subjectGrades.length).toFixed(1);
@@ -385,7 +436,6 @@ function renderGrades() {
                 <div class="subject-header">
                     <div class="subject-info">
                         <h3 class="subject-name">${subjectInfo.name}</h3>
-                        <span class="subject-teacher">${subjectInfo.teacher}</span>
                     </div>
                     <div class="subject-avg">
                         <span class="subject-avg-value">${avgGrade}</span>
@@ -401,9 +451,7 @@ function renderGrades() {
                                     <div class="grade-type">${grade.type}</div>
                                     <div class="grade-meta">
                                         <span class="grade-date">${formatDate(grade.date)}</span>
-                                        <span class="grade-weight">Вес: ${grade.weight}</span>
                                     </div>
-                                    ${grade.comment ? `<div class="grade-comment">${grade.comment}</div>` : ''}
                                 </div>
                             </div>
                             <div class="grade-actions">
@@ -422,7 +470,7 @@ function renderGrades() {
     }).join('');
 
     const hasGrades = subjects.some(s => {
-        const grades = gradesData[s];
+        const grades = periodGrades[s];
         return subjectFilterValue === 'all' || subjectFilterValue === s ? grades.length > 0 : false;
     });
 
@@ -452,8 +500,20 @@ function getSubjectInfo(subject) {
     return info[subject] || { name: subject, teacher: '', color: 'var(--primary)' };
 }
 
-function renderSummaryCards() {
-    const allGrades = Object.values(gradesData).flat();
+function renderRating(source = gradesData) {
+    const allGrades = Object.values(source).flat();
+    const el = document.querySelector('.rating-score-value');
+    if (!el) return;
+    if (!allGrades.length) {
+        el.textContent = '—';
+        return;
+    }
+    const avg = allGrades.reduce((sum, g) => sum + g.value, 0) / allGrades.length;
+    el.textContent = `${Math.round((avg / 5) * 100)} %`;
+}
+
+function renderSummaryCards(source = gradesData) {
+    const allGrades = Object.values(source).flat();
     const totalGrades = allGrades.length;
     const avgGrade = totalGrades > 0 ? (allGrades.reduce((sum, g) => sum + g.value, 0) / totalGrades).toFixed(1) : '—';
     const fives = allGrades.filter(g => g.value === 5).length;
@@ -560,21 +620,13 @@ function openGradeModal(gradeId) {
                 <div class="grade-detail-value grade-${grade.value}">${grade.value}</div>
                 <div class="grade-detail-info">
                     <div class="grade-detail-type">${grade.type}</div>
-                    <div class="grade-detail-subject">${grade.subject} • ${grade.teacher}</div>
+                    <div class="grade-detail-subject">${grade.subject}</div>
                 </div>
             </div>
             <div class="grade-detail-fields">
                 <div class="detail-field">
                     <span class="detail-label">Дата</span>
                     <span class="detail-value">${formatDate(grade.date)}</span>
-                </div>
-                <div class="detail-field">
-                    <span class="detail-label">Вес</span>
-                    <span class="detail-value">${grade.weight}</span>
-                </div>
-                <div class="detail-field full-width">
-                    <span class="detail-label">Комментарий учителя</span>
-                    <span class="detail-value comment">${grade.comment || 'Комментария нет'}</span>
                 </div>
             </div>
         </div>
@@ -607,7 +659,7 @@ function renderSchedule() {
 
     const allTimes = new Set();
     DAY_NAMES.forEach(day => {
-        scheduleData[day].forEach(lesson => allTimes.add(lesson.time));
+        (scheduleData[day] || []).forEach(lesson => allTimes.add(lesson.time));
     });
     const sortedTimes = Array.from(allTimes).sort();
 
@@ -617,7 +669,7 @@ function renderSchedule() {
     tbody.innerHTML = sortedTimes.map((time, timeIndex) => {
         const row = ['<td class="time-col">' + time + '</td>'];
         DAY_NAMES.forEach((day, dayIndex) => {
-            const lesson = scheduleData[day].find(l => l.time === time);
+            const lesson = (scheduleData[day] || []).find(l => l.time === time);
             const isToday = dayIndex === todayIndex;
             const tdClass = isToday ? 'today-column' : '';
 
@@ -627,9 +679,13 @@ function renderSchedule() {
                         <div class="lesson-cell">
                             <div class="lesson" style="animation-delay: ${timeIndex * 30 + dayIndex * 20}ms">
                                 <div class="lesson-name">${lesson.name}</div>
-                                <div class="lesson-teacher">${lesson.teacher}</div>
-                                <div class="lesson-room">${lesson.room}</div>
-                                ${lesson.type ? `<div class="lesson-type">${lesson.type}</div>` : ''}
+                                ${lesson.room ? `<div class="lesson-room">${lesson.room}</div>` : ''}
+                                <button class="lesson-delete" onclick="deleteLesson('${day}', '${time}')" aria-label="Удалить урок">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="18" y1="6" x2="6" y2="18"/>
+                                        <line x1="6" y1="6" x2="18" y2="18"/>
+                                    </svg>
+                                </button>
                             </div>
                         </div>
                     </td>
@@ -640,6 +696,55 @@ function renderSchedule() {
         });
         return '<tr>' + row.join('') + '</tr>';
     }).join('');
+
+    const emptySchedule = document.getElementById('emptySchedule');
+    if (emptySchedule) {
+        emptySchedule.style.display = sortedTimes.length === 0 ? 'flex' : 'none';
+    }
+}
+
+function openLessonModal() {
+    const modal = document.getElementById('lessonModal');
+    if (!modal) return;
+    document.getElementById('lessonForm').reset();
+    modal.style.display = 'flex';
+    document.getElementById('lessonName').focus();
+}
+
+function closeLessonModal() {
+    const modal = document.getElementById('lessonModal');
+    if (modal) modal.style.display = 'none';
+}
+
+function saveLesson(event) {
+    if (event) event.preventDefault();
+    const day = document.getElementById('lessonDay').value;
+    const time = document.getElementById('lessonTime').value.trim();
+    const name = document.getElementById('lessonName').value.trim();
+    const room = document.getElementById('lessonRoom').value.trim();
+    if (!day || !time || !name) {
+        showToast('Заполните день, время и предмет', 'warning');
+        return;
+    }
+
+    if (!scheduleData[day]) scheduleData[day] = [];
+    if (scheduleData[day].some(l => l.time === time)) {
+        showToast('На это время уже есть урок', 'warning');
+        return;
+    }
+    scheduleData[day].push({ time, name, room });
+    saveSchedule(scheduleData);
+    renderSchedule();
+    closeLessonModal();
+    showToast('Урок добавлен', 'success');
+}
+
+function deleteLesson(day, time) {
+    if (!scheduleData[day]) return;
+    scheduleData[day] = scheduleData[day].filter(l => l.time !== time);
+    saveSchedule(scheduleData);
+    renderSchedule();
+    showToast('Урок удалён', 'success');
 }
 
 function renderDayCards() {
@@ -696,9 +801,14 @@ function scrollDayCards(direction) {
 
 function changeWeek(offset) {
     currentWeekOffset += offset;
+    setWeekIndicator();
+}
+
+function setWeekIndicator() {
     const today = new Date();
     const monday = new Date(today);
-    monday.setDate(today.getDate() - today.getDay() + 1 + currentWeekOffset * 7);
+    const dayIndex = today.getDay() === 0 ? 6 : today.getDay() - 1;
+    monday.setDate(today.getDate() - dayIndex + currentWeekOffset * 7);
     const saturday = new Date(monday);
     saturday.setDate(monday.getDate() + 5);
 
@@ -715,36 +825,53 @@ function changeWeek(offset) {
     }
 }
 
+function startOfDay(date) {
+    const d = new Date(date);
+    d.setHours(0, 0, 0, 0);
+    return d;
+}
+
+function formatDueDate(dueDate) {
+    const due = startOfDay(dueDate);
+    const diff = Math.round((due - startOfDay(new Date())) / 86400000);
+    if (diff < 0) return 'просрочено';
+    if (diff === 0) return 'сегодня';
+    if (diff === 1) return 'завтра';
+    return due.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+}
+
 function renderHomework(filter) {
     const container = document.getElementById('homeworkList');
     const emptyHomework = document.getElementById('emptyHomework');
     if (!container) return;
 
-    const sections = [];
-    if (filter === 'today' || filter === 'week') {
-        const todayItems = homeworkData.today || [];
-        if (todayItems.length > 0) {
-            sections.push({ title: 'Сегодня', date: new Date().toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }), items: todayItems, badge: 'Сегодня' });
-        }
-    }
+    const ranges = {
+        today: [0, 0],
+        tomorrow: [1, 1],
+        week: [0, 6]
+    };
+    const [from, to] = ranges[filter] || ranges.week;
+    const today = startOfDay(new Date());
 
-    if (filter === 'tomorrow' || filter === 'week') {
-        const tomorrowItems = homeworkData.tomorrow || [];
-        const tomorrow = new Date();
-        tomorrow.setDate(tomorrow.getDate() + 1);
-        if (tomorrowItems.length > 0) {
-            sections.push({ title: 'Завтра', date: tomorrow.toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }), items: tomorrowItems, badge: 'Завтра' });
-        }
-    }
+    const visible = homeworkItems
+        .filter(hw => {
+            const diff = Math.round((startOfDay(hw.dueDate) - today) / 86400000);
+            return diff >= from && diff <= to;
+        })
+        .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
 
-    if (filter === 'week') {
-        const weekItems = homeworkData.week || [];
-        const friday = new Date();
-        friday.setDate(friday.getDate() + (5 - friday.getDay()));
-        if (weekItems.length > 0) {
-            sections.push({ title: 'На неделю', date: `До ${friday.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })}`, items: weekItems, badge: 'На неделю' });
-        }
-    }
+    const grouped = new Map();
+    visible.forEach(hw => {
+        if (!grouped.has(hw.dueDate)) grouped.set(hw.dueDate, []);
+        grouped.get(hw.dueDate).push(hw);
+    });
+
+    const sections = Array.from(grouped.entries()).map(([dueDate, items]) => ({
+        title: formatDueDate(dueDate),
+        date: new Date(dueDate).toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' }),
+        items,
+        badge: items.length
+    }));
 
     container.innerHTML = sections.map((section, sIndex) => `
         <div class="homework-day" style="animation-delay: ${sIndex * 100}ms">
@@ -764,10 +891,16 @@ function renderHomework(filter) {
                         <div class="homework-content">
                             <div class="homework-title">${hw.title}</div>
                             <div class="homework-meta">
-                                <span class="homework-due">Сдать к ${hw.due}</span>
+                                <span class="homework-due">Сдать: ${formatDueDate(hw.dueDate)}</span>
                                 <span class="homework-status ${hw.status}">${hw.status === 'done' ? 'Выполнено' : hw.status === 'overdue' ? 'Просрочено' : 'В процессе'}</span>
                             </div>
                         </div>
+                        <button class="homework-delete" onclick="deleteHomework(${hw.id})" aria-label="Удалить задание">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
                     </div>
                 `).join('')}
             </div>
@@ -777,6 +910,59 @@ function renderHomework(filter) {
     if (emptyHomework) {
         emptyHomework.style.display = sections.length === 0 ? 'flex' : 'none';
     }
+}
+
+function openHomeworkModal() {
+    const modal = document.getElementById('homeworkModal');
+    if (!modal) return;
+    const form = document.getElementById('homeworkForm');
+    if (form) form.reset();
+    const dateInput = document.getElementById('hwDueDate');
+    if (dateInput && !dateInput.value) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        dateInput.value = tomorrow.toISOString().slice(0, 10);
+    }
+    modal.style.display = 'flex';
+    const first = document.getElementById('hwSubject');
+    if (first) first.focus();
+}
+
+function closeHomeworkModal() {
+    const modal = document.getElementById('homeworkModal');
+    if (modal) modal.style.display = 'none';
+}
+
+function saveHomeworkItem(event) {
+    if (event) event.preventDefault();
+    const subject = document.getElementById('hwSubject').value.trim();
+    const title = document.getElementById('hwTitle').value.trim();
+    const dueDate = document.getElementById('hwDueDate').value;
+    if (!subject || !title || !dueDate) {
+        showToast('Заполните предмет, задание и дату сдачи', 'warning');
+        return;
+    }
+
+    homeworkItems.push({
+        id: Date.now(),
+        subject,
+        short: subject.slice(0, 3),
+        color: SUBJECT_COLORS[subject] || 'var(--primary)',
+        title,
+        dueDate,
+        status: 'pending'
+    });
+    saveHomework(homeworkItems);
+    renderHomework(document.getElementById('hwDateSelect')?.value || 'week');
+    closeHomeworkModal();
+    showToast('Домашнее задание добавлено', 'success');
+}
+
+function deleteHomework(id) {
+    homeworkItems = homeworkItems.filter(hw => hw.id !== id);
+    saveHomework(homeworkItems);
+    renderHomework(document.getElementById('hwDateSelect')?.value || 'week');
+    showToast('Домашнее задание удалено', 'success');
 }
 
 function renderNotifications() {
@@ -966,10 +1152,16 @@ function sendMessage() {
 }
 
 function changeZoom(delta) {
-    zoomLevel = Math.max(25, Math.min(200, zoomLevel + delta));
+    zoomLevel = Math.max(50, Math.min(200, zoomLevel + delta));
     const zoomValue = document.getElementById('zoomValue');
     if (zoomValue) zoomValue.textContent = `${zoomLevel}%`;
     document.body.style.zoom = `${zoomLevel}%`;
+
+    if (typeof loadSettings === 'function' && typeof saveSettings === 'function' && delta !== 0) {
+        const settings = loadSettings();
+        settings.uiScale = zoomLevel;
+        saveSettings(settings);
+    }
 }
 
 function showToast(message, type = 'info') {

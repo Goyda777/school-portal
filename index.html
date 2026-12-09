@@ -137,7 +137,7 @@
                                 <rect x="0.75" y="0.75" width="20.5" height="20.5" rx="5.25" stroke="#C7D0DA" stroke-width="1.5"/>
                             </svg>
                         </button>
-                        <span class="journal-zoom-value" id="zoomValue">50%</span>
+                        <span class="journal-zoom-value" id="zoomValue">100%</span>
                         <button class="journal-zoom-btn" id="zoomIn" aria-label="Увеличить масштаб">
                             <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                                 <path d="M11 16C10.4 16 10 15.6667 10 15.1667V6.83333C10 6.33333 10.4 6 11 6C11.6 6 12 6.33333 12 6.83333V15.1667C12 15.6667 11.6 16 11 16Z" fill="#C7D0DA"/>
@@ -224,17 +224,26 @@
                 <div class="content-card">
                     <div class="content-card-header">
                         <h2 class="content-card-title">Расписание занятий</h2>
-                        <div class="week-nav">
-                            <button class="btn-icon" id="weekPrev" aria-label="Предыдущая неделя">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <polyline points="15 18 9 12 15 6"/>
+                        <div class="header-actions">
+                            <div class="week-nav">
+                                <button class="btn-icon" id="weekPrev" aria-label="Предыдущая неделя">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <polyline points="15 18 9 12 15 6"/>
+                                    </svg>
+                                </button>
+                                <div class="week-indicator" id="weekIndicator" aria-live="polite"></div>
+                                <button class="btn-icon" id="weekNext" aria-label="Следующая неделя">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                        <polyline points="9 18 15 12 9 6"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <button class="btn btn-sm btn-primary" id="addLessonBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
                                 </svg>
-                            </button>
-                            <div class="week-indicator" id="weekIndicator" aria-live="polite"></div>
-                            <button class="btn-icon" id="weekNext" aria-label="Следующая неделя">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                    <polyline points="9 18 15 12 9 6"/>
-                                </svg>
+                                Добавить
                             </button>
                         </div>
                     </div>
@@ -271,6 +280,17 @@
                                 </table>
                             </div>
                         </div>
+
+                        <div class="empty-state" id="emptySchedule" style="display: none;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                <line x1="16" y1="2" x2="16" y2="6"/>
+                                <line x1="8" y1="2" x2="8" y2="6"/>
+                                <line x1="3" y1="10" x2="21" y2="10"/>
+                            </svg>
+                            <p>Расписание пустое</p>
+                            <span>Нажмите «Добавить», чтобы внести урок</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -280,12 +300,21 @@
                 <div class="content-card">
                     <div class="content-card-header">
                         <h2 class="content-card-title">Домашнее задание</h2>
-                        <div class="select-wrapper">
-                            <select class="select" id="hwDateSelect" aria-label="Период домашнего задания">
-                                <option value="week">На неделю</option>
-                                <option value="today">Сегодня</option>
-                                <option value="tomorrow">Завтра</option>
-                            </select>
+                        <div class="header-actions">
+                            <div class="select-wrapper">
+                                <select class="select" id="hwDateSelect" aria-label="Период домашнего задания">
+                                    <option value="week">На неделю</option>
+                                    <option value="today">Сегодня</option>
+                                    <option value="tomorrow">Завтра</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-sm btn-primary" id="addHomeworkBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Добавить
+                            </button>
                         </div>
                     </div>
                     <div class="content-card-body">
@@ -424,6 +453,87 @@
                 </button>
             </div>
             <div class="modal-body" id="gradeModalBody"></div>
+        </div>
+    </div>
+
+    <!-- LESSON MODAL -->
+    <div id="lessonModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="lessonModalTitle" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="lessonModalTitle">Новый урок</h2>
+                <button class="modal-close" onclick="closeLessonModal()" aria-label="Закрыть">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="lessonForm" onsubmit="saveLesson(event)">
+                    <div class="form-group">
+                        <label for="lessonDay">День недели</label>
+                        <select id="lessonDay" required>
+                            <option value="monday">Понедельник</option>
+                            <option value="tuesday">Вторник</option>
+                            <option value="wednesday">Среда</option>
+                            <option value="thursday">Четверг</option>
+                            <option value="friday">Пятница</option>
+                            <option value="saturday">Суббота</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="lessonTime">Время</label>
+                        <input type="text" id="lessonTime" required placeholder="08:30–09:10">
+                    </div>
+                    <div class="form-group">
+                        <label for="lessonName">Предмет</label>
+                        <input type="text" id="lessonName" required placeholder="Например: Математика">
+                    </div>
+                    <div class="form-group">
+                        <label for="lessonRoom">Кабинет (необязательно)</label>
+                        <input type="text" id="lessonRoom" placeholder="304">
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeLessonModal()">Отмена</button>
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOMEWORK MODAL -->
+    <div id="homeworkModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="homeworkModalTitle" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="homeworkModalTitle">Новое домашнее задание</h2>
+                <button class="modal-close" onclick="closeHomeworkModal()" aria-label="Закрыть">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="homeworkForm" onsubmit="saveHomeworkItem(event)">
+                    <div class="form-group">
+                        <label for="hwSubject">Предмет</label>
+                        <input type="text" id="hwSubject" required placeholder="Например: Математика">
+                    </div>
+                    <div class="form-group">
+                        <label for="hwTitle">Задание</label>
+                        <textarea id="hwTitle" rows="3" required placeholder="Что нужно сделать"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="hwDueDate">Сдать до</label>
+                        <input type="date" id="hwDueDate" required>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeHomeworkModal()">Отмена</button>
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 

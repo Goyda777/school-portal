@@ -49,16 +49,23 @@ function saveHomework(items) {
 
 let homeworkItems = loadHomework();
 
-const notificationsData = [
-    { id: 1, type: 'grade', title: 'Новая оценка по Математике', text: 'Получена оценка 5 за контрольную работу "Производные"', time: '10 мин назад', subject: 'Математика', unread: true },
-    { id: 2, type: 'homework', title: 'Новое домашнее задание', text: 'По Физике: решить задачи 12-15 из сборника (раздел "Динамика")', time: '1 час назад', subject: 'Физика', unread: true },
-    { id: 3, type: 'schedule', title: 'Изменение в расписании', text: 'Урок Информатики перенесён на 14:00 в пятницу (ауд. 310)', time: '3 часа назад', subject: 'Информатика', unread: true },
-    { id: 4, type: 'message', title: 'Сообщение от учителя', text: 'Иванова Мария Петровна: "Не забудьте про контрольную в среду"', time: '5 часов назад', subject: 'Математика', unread: false },
-    { id: 5, type: 'grade', title: 'Новая оценка по Русскому языку', text: 'Получена оценка 5 за сочинение "Зима в моём городе"', time: 'Вчера', subject: 'Русский язык', unread: false },
-    { id: 6, type: 'system', title: 'Окончание четверти', text: '2 четверть заканчивается 25 декабря. Сдайте все долги до 20 декабря.', time: '2 дня назад', subject: 'Система', unread: false },
-    { id: 7, type: 'homework', title: 'Напоминание о дедлайне', text: 'Завтра сдаётся проект по Информатике "ИИ в современном мире"', time: '3 дня назад', subject: 'Информатика', unread: false },
-    { id: 8, type: 'schedule', title: 'Отмена урока', text: 'Урок Физкультуры в четверг отменён (ученики на соревнованиях)', time: '4 дня назад', subject: 'Физкультура', unread: false },
-];
+const NOTIFICATIONS_KEY = 'schoolPortalNotifications';
+
+function loadNotifications() {
+    try {
+        const stored = localStorage.getItem(NOTIFICATIONS_KEY);
+        if (stored) return JSON.parse(stored);
+    } catch {
+        // битые данные в localStorage — начинаем с пустого списка
+    }
+    return [];
+}
+
+function saveNotifications(items) {
+    localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(items));
+}
+
+let notificationsData = loadNotifications();
 
 const chatsData = [
     { id: 1, name: 'Иванова Мария Петровна', role: 'Учитель математики', avatar: 'М.П.', lastMessage: 'Не забудьте про контрольную в среду', time: '10:30', unread: 2, online: true, color: 'var(--primary)' },
@@ -266,6 +273,18 @@ function setupEventListeners() {
         markAllReadBtn.addEventListener('click', markAllNotificationsRead);
     }
 
+    const addNotificationBtn = document.getElementById('addNotificationBtn');
+    if (addNotificationBtn) {
+        addNotificationBtn.addEventListener('click', () => openNotificationModal());
+    }
+
+    const notificationModal = document.getElementById('notificationModal');
+    if (notificationModal) {
+        notificationModal.addEventListener('click', (e) => {
+            if (e.target === notificationModal) closeNotificationModal();
+        });
+    }
+
     const newChatBtn = document.getElementById('newChatBtn');
     if (newChatBtn) {
         newChatBtn.addEventListener('click', () => showToast('Функция создания чата в разработке', 'info'));
@@ -305,6 +324,7 @@ function handleKeydown(e) {
         closeGradeModal();
         closeRatingModal();
         closeHomeworkModal();
+        closeNotificationModal();
         closeLessonModal();
         const userDropdown = document.getElementById('userDropdown');
         if (userDropdown) userDropdown.classList.remove('open');
@@ -347,6 +367,7 @@ function switchTab(tabName) {
         if (notificationsBadge) notificationsBadge.textContent = '';
         if (navNotifBadge) navNotifBadge.textContent = '';
         notificationsData.forEach(n => n.unread = false);
+        saveNotifications(notificationsData);
         renderNotifications();
     }
     if (tabName === 'messages') {
@@ -1046,13 +1067,14 @@ function renderNotifications() {
             </div>
             <div class="notification-content">
                 <div class="notification-header">
-                    <div class="notification-title">${n.title}</div>
-                    <div class="notification-time">${n.time}</div>
+                    <div class="notification-title">${escapeHtml(n.title)}</div>
+                    <div class="notification-time">${escapeHtml(n.time)}</div>
                 </div>
-                <div class="notification-text">${n.text}</div>
+                <div class="notification-text">${escapeHtml(n.text)}</div>
                 <div class="notification-footer">
-                    <span class="notification-subject">${n.subject}</span>
+                    <span class="notification-subject">${escapeHtml(n.subject)}</span>
                     <div class="notification-actions">
+                        <button class="notification-action-btn" onclick="event.stopPropagation(); openNotificationModal(${n.id})">Изменить</button>
                         ${!n.unread ? '<button class="notification-action-btn" onclick="event.stopPropagation(); markNotificationUnread(' + n.id + ')">Непрочитано</button>' : ''}
                         <button class="notification-action-btn" onclick="event.stopPropagation(); deleteNotification(${n.id})">Удалить</button>
                     </div>
@@ -1064,6 +1086,10 @@ function renderNotifications() {
     if (emptyNotifications) {
         emptyNotifications.style.display = notificationsData.length === 0 ? 'flex' : 'none';
     }
+}
+
+function escapeHtml(str) {
+    return String(str ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 }
 
 function getNotificationIcon(type) {
@@ -1081,6 +1107,7 @@ function markNotificationRead(id) {
     const notif = notificationsData.find(n => n.id === id);
     if (notif && notif.unread) {
         notif.unread = false;
+        saveNotifications(notificationsData);
         updateNotificationsBadge();
         renderNotifications();
         showToast('Уведомление отмечено как прочитанное', 'success');
@@ -1091,6 +1118,7 @@ function markNotificationUnread(id) {
     const notif = notificationsData.find(n => n.id === id);
     if (notif && !notif.unread) {
         notif.unread = true;
+        saveNotifications(notificationsData);
         updateNotificationsBadge();
         renderNotifications();
     }
@@ -1100,6 +1128,7 @@ function deleteNotification(id) {
     const index = notificationsData.findIndex(n => n.id === id);
     if (index !== -1) {
         notificationsData.splice(index, 1);
+        saveNotifications(notificationsData);
         updateNotificationsBadge();
         renderNotifications();
         showToast('Уведомление удалено', 'info');
@@ -1108,9 +1137,77 @@ function deleteNotification(id) {
 
 function markAllNotificationsRead() {
     notificationsData.forEach(n => n.unread = false);
+    saveNotifications(notificationsData);
     updateNotificationsBadge();
     renderNotifications();
     showToast('Все уведомления отмечены как прочитанные', 'success');
+}
+
+let editingNotificationId = null;
+
+function openNotificationModal(id = null) {
+    const modal = document.getElementById('notificationModal');
+    if (!modal) return;
+    const form = document.getElementById('notificationForm');
+    if (form) form.reset();
+
+    const notif = id !== null ? notificationsData.find(n => n.id === id) : null;
+    editingNotificationId = notif ? notif.id : null;
+    const title = document.getElementById('notificationModalTitle');
+    if (title) title.textContent = notif ? 'Редактировать уведомление' : 'Новое уведомление';
+
+    if (notif) {
+        document.getElementById('notifType').value = notif.type;
+        document.getElementById('notifTitle').value = notif.title;
+        document.getElementById('notifText').value = notif.text;
+        document.getElementById('notifSubject').value = notif.subject;
+        document.getElementById('notifTime').value = notif.time;
+    }
+
+    modal.style.display = 'flex';
+    const first = document.getElementById('notifTitle');
+    if (first) first.focus();
+}
+
+function closeNotificationModal() {
+    const modal = document.getElementById('notificationModal');
+    if (modal) modal.style.display = 'none';
+    editingNotificationId = null;
+}
+
+function saveNotificationItem(event) {
+    if (event) event.preventDefault();
+    const type = document.getElementById('notifType').value;
+    const title = document.getElementById('notifTitle').value.trim();
+    const text = document.getElementById('notifText').value.trim();
+    const subject = document.getElementById('notifSubject').value.trim();
+    const time = document.getElementById('notifTime').value.trim();
+    if (!title || !text) {
+        showToast('Заполните заголовок и текст уведомления', 'warning');
+        return;
+    }
+
+    if (editingNotificationId !== null) {
+        const notif = notificationsData.find(n => n.id === editingNotificationId);
+        if (notif) Object.assign(notif, { type, title, text, subject, time });
+        showToast('Уведомление обновлено', 'success');
+    } else {
+        notificationsData.unshift({
+            id: Date.now(),
+            type,
+            title,
+            text,
+            subject,
+            time: time || new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }),
+            unread: true
+        });
+        showToast('Уведомление добавлено', 'success');
+    }
+
+    saveNotifications(notificationsData);
+    updateNotificationsBadge();
+    renderNotifications();
+    closeNotificationModal();
 }
 
 function renderChats() {

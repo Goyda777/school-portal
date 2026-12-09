@@ -337,14 +337,23 @@
                 <div class="content-card">
                     <div class="content-card-header">
                         <h2 class="content-card-title">Уведомления</h2>
-                        <button class="btn btn-sm btn-secondary" id="markAllReadBtn" aria-label="Отметить все как прочитанные">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                                <polyline points="15 3 21 3 21 9"/>
-                                <line x1="10" y1="14" x2="21" y2="3"/>
-                            </svg>
-                            Отметить все прочитанными
-                        </button>
+                        <div class="header-actions">
+                            <button class="btn btn-sm btn-primary" id="addNotificationBtn" aria-label="Добавить уведомление">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Добавить
+                            </button>
+                            <button class="btn btn-sm btn-secondary" id="markAllReadBtn" aria-label="Отметить все как прочитанные">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                    <polyline points="15 3 21 3 21 9"/>
+                                    <line x1="10" y1="14" x2="21" y2="3"/>
+                                </svg>
+                                Отметить все прочитанными
+                            </button>
+                        </div>
                     </div>
                     <div class="content-card-body">
                         <div class="notifications-list" id="notificationsList" role="region" aria-label="Список уведомлений"></div>
@@ -546,6 +555,55 @@
                     </div>
                     <div class="modal-actions">
                         <button type="button" class="btn btn-secondary" onclick="closeHomeworkModal()">Отмена</button>
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION MODAL -->
+    <div id="notificationModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="notificationModalTitle" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="notificationModalTitle">Новое уведомление</h2>
+                <button class="modal-close" onclick="closeNotificationModal()" aria-label="Закрыть">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="notificationForm" onsubmit="saveNotificationItem(event)">
+                    <div class="form-group">
+                        <label for="notifType">Тип</label>
+                        <select id="notifType">
+                            <option value="grade">Оценка</option>
+                            <option value="homework">Домашнее задание</option>
+                            <option value="schedule">Расписание</option>
+                            <option value="message">Сообщение</option>
+                            <option value="system">Система</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="notifTitle">Заголовок</label>
+                        <input type="text" id="notifTitle" required placeholder="Например: Новая оценка">
+                    </div>
+                    <div class="form-group">
+                        <label for="notifText">Текст</label>
+                        <textarea id="notifText" rows="3" required placeholder="Что произошло"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="notifSubject">Предмет / отправитель</label>
+                        <input type="text" id="notifSubject" placeholder="Например: Математика">
+                    </div>
+                    <div class="form-group">
+                        <label for="notifTime">Время</label>
+                        <input type="text" id="notifTime" placeholder="Оставьте пустым — подставится текущее">
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeNotificationModal()">Отмена</button>
                         <button type="submit" class="btn btn-primary">Сохранить</button>
                     </div>
                 </form>
